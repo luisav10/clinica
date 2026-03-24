@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital São Mateus | Referência em Saúde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4f8c'/%3E%3Crect x='28' y='10' width='8' height='44' rx='4' fill='white'/%3E%3Crect x='10' y='28' width='44' height='8' rx='4' fill='white'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --primary: #0a4f8c;
+            --primary-light: #e8f2ff;
+            --primary-dark: #062a50;
+            --secondary: #00c2b3;
+            --accent: #f0a500;
+            --bg-light: #f7f9fc;
+            --white: #ffffff;
+            --text-main: #13151a;
+            --text-muted: #5a6270;
+            --border-color: #dde3ee;
+            --radius: 14px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 2px 8px rgba(10,79,140,0.06);
+            --shadow-md: 0 8px 32px rgba(10,79,140,0.12);
+            --shadow-lg: 0 20px 60px rgba(10,79,140,0.18);
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* === ACESSIBILIDADE === */
+        :root[data-fontsize="lg"] { font-size: 18px; }
+        :root[data-fontsize="xl"] { font-size: 20px; }
+        :root[data-contrast="high"] {
+            --primary: #003580;
+            --text-main: #000000;
+            --bg-light: #ffffff;
+            --text-muted: #333333;
+            --border-color: #000000;
+        }
+        :root[data-contrast="high"] body { background: #fff; }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+        *:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            display: flex; flex-direction: column; min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3 { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1380px; margin: 0 auto; padding: 0 2rem; }
+        .hidden { display: none !important; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--primary-light); color: var(--primary);
+            padding: 0.4rem 1rem; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+            text-transform: uppercase; margin-bottom: 1.2rem;
+        }
+
+        /* ====== SKIP LINK ====== */
+        .skip-link {
+            position: absolute; top: -100px; left: 1rem;
+            background: var(--primary); color: white;
+            padding: 0.7rem 1.5rem; border-radius: var(--radius);
+            font-weight: 700; z-index: 9999; transition: top 0.2s;
+            text-decoration: none;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        /* ====== BOTÃO ACESSIBILIDADE ====== */
+        #a11y-btn {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 58px; height: 58px;
+            background: var(--primary); color: white;
+            border: none; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 9000;
+            box-shadow: 0 4px 20px rgba(10,79,140,0.4);
+            transition: var(--transition);
+        }
+        #a11y-btn:hover { background: var(--primary-dark); transform: scale(1.1); }
+
+        #a11y-panel {
+            position: fixed; bottom: 7rem; right: 2rem;
+            background: white; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); padding: 1.5rem;
+            width: 240px; z-index: 8999;
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+        #a11y-panel.open { display: block; animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);} }
+        .a11y-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem; color: var(--primary-dark); display: flex; align-items: center; gap: 0.5rem; }
+        .a11y-group { margin-bottom: 1rem; }
+        .a11y-group label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.5rem; }
+        .a11y-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .a11y-btn-opt {
+            padding: 0.35rem 0.7rem; font-size: 0.8rem; font-weight: 600;
+            background: var(--bg-light); border: 1px solid var(--border-color);
+            border-radius: 8px; cursor: pointer; transition: 0.2s; color: var(--text-main);
+        }
+        .a11y-btn-opt.active, .a11y-btn-opt:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* ====== HEADER ====== */
+        .topbar {
+            background: var(--primary-dark);
+            padding: 0.45rem 0;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.75);
+        }
+        .topbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .topbar a { color: rgba(255,255,255,0.8); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: 0.2s; }
+        .topbar a:hover { color: white; }
+        .topbar-right { display: flex; gap: 2rem; }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 1000;
+            padding: 0.9rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .navbar {
+            display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 0.8rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800; font-size: 1.6rem;
+            color: var(--primary); text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .search-container { position: relative; max-width: 280px; flex: 1; }
+        .search-container input {
+            width: 100%; padding: 0.65rem 1rem 0.65rem 2.6rem;
+            border: 1px solid var(--border-color); border-radius: 50px;
+            background: var(--bg-light); font-size: 0.88rem; font-family: inherit;
+            transition: var(--transition); color: var(--text-main);
+        }
+        .search-container input:focus { background: white; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); outline: none; }
+        .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+
+        .nav-links { display: flex; gap: 0.25rem; list-style: none; align-items: center; }
+        .dropdown { position: relative; }
+        .nav-item {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.55rem 1rem; color: var(--text-main);
+            text-decoration: none; font-weight: 600; font-size: 0.88rem;
+            border-radius: var(--radius); transition: var(--transition);
+            cursor: pointer; border: none; background: none; font-family: inherit;
+            white-space: nowrap;
+        }
+        .nav-item:hover { background: var(--primary-light); color: var(--primary); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); }
+
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 4px); left: 0;
+            background: var(--white); min-width: 220px;
+            box-shadow: var(--shadow-lg); border-radius: var(--radius);
+            padding: 0.5rem; border: 1px solid var(--border-color); z-index: 1001;
+        }
+        .dropdown-content.open { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);} }
+        .dropdown-content a {
+            color: var(--text-main); padding: 0.7rem 1rem;
+            text-decoration: none; display: flex; align-items: center; gap: 0.6rem;
+            border-radius: 8px; font-size: 0.85rem; font-weight: 500; transition: 0.2s;
+        }
+        .dropdown-content a:hover { background: var(--primary-light); color: var(--primary); }
+        .dropdown-content .dd-icon {
+            width: 30px; height: 30px; background: var(--primary-light);
+            color: var(--primary); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        .btn-schedule {
+            background: var(--primary); color: white !important;
+            padding: 0.65rem 1.6rem; border-radius: 50px;
+            font-weight: 700; cursor: pointer; transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(10,79,140,0.3);
+        }
+        .btn-schedule:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,79,140,0.4); }
+        .btn-outline {
+            background: transparent; color: var(--primary) !important;
+            border: 2px solid var(--primary); padding: 0.65rem 1.6rem;
+            border-radius: 50px; font-weight: 700; cursor: pointer;
+            transition: var(--transition); font-family: inherit; font-size: 0.9rem;
+        }
+        .btn-outline:hover { background: var(--primary-light); }
+        .btn-lg { padding: 1rem 2.5rem !important; font-size: 1rem !important; }
+
+        /* ====== HERO CARROSSEL ====== */
+        .hero-carousel { position: relative; overflow: hidden; }
+        .hero-slides { display: flex; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+        .hero-slide {
+            min-width: 100%; position: relative;
+            height: 580px; overflow: hidden;
+        }
+        .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-slide-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(6,42,80,0.88) 0%, rgba(6,42,80,0.35) 60%, transparent 100%);
+            display: flex; align-items: center;
+        }
+        .hero-slide-text { max-width: 560px; padding: 0 4rem; color: white; }
+        .hero-slide-text .section-tag { background: rgba(255,255,255,0.15); color: white; }
+        .hero-slide-text h1 { font-size: 3.2rem; line-height: 1.1; margin-bottom: 1.2rem; color: white; }
+        .hero-slide-text p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+        .hero-slide-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .hero-slide-btns .btn-outline { border-color: rgba(255,255,255,0.7); color: white !important; }
+        .hero-slide-btns .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+        .hero-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 52px; height: 52px; background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px); border: 1.5px solid rgba(255,255,255,0.4);
+            border-radius: 50%; cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            color: white; transition: var(--transition);
+        }
+        .hero-nav-btn:hover { background: rgba(255,255,255,0.32); transform: translateY(-50%) scale(1.07); }
+        .hero-nav-btn.prev { left: 1.5rem; }
+        .hero-nav-btn.next { right: 1.5rem; }
+
+        .hero-dots { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.6rem; z-index: 10; }
+        .hero-dot {
+            width: 8px; height: 8px; background: rgba(255,255,255,0.5);
+            border-radius: 50%; border: none; cursor: pointer; transition: 0.3s;
+        }
+        .hero-dot.active { background: white; width: 24px; border-radius: 4px; }
+
+        /* ====== COOKIE BANNER ====== */
+        #cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary-dark); color: rgba(255,255,255,0.9);
+            padding: 1.2rem 2rem; z-index: 8000;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 2rem; flex-wrap: wrap;
+            box-shadow: 0 -4px 30px rgba(0,0,0,0.25);
+            border-top: 2px solid var(--secondary);
+        }
+        #cookie-banner p { font-size: 0.88rem; flex: 1; min-width: 260px; line-height: 1.6; }
+        #cookie-banner a { color: var(--secondary); text-decoration: underline; }
+        .cookie-btns { display: flex; gap: 0.8rem; flex-shrink: 0; }
+        .cookie-accept {
+            background: var(--secondary); color: white; border: none;
+            padding: 0.6rem 1.4rem; border-radius: 50px;
+            font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .cookie-accept:hover { background: #00a898; }
+        .cookie-decline {
+            background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25);
+            padding: 0.6rem 1.4rem; border-radius: 50px;
+            font-weight: 600; cursor: pointer; font-family: inherit; font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .cookie-decline:hover { color: white; border-color: rgba(255,255,255,0.5); }
+
+        /* ====== PORTAL DO PACIENTE ====== */
+        #portal-page { display: none; background: var(--bg-light); min-height: 100vh; padding-bottom: 5rem; }
+        .portal-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            padding: 2rem 0 0;
+        }
+        .portal-user { display: flex; align-items: center; gap: 1.2rem; color: white; }
+        .portal-avatar {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), #00e5d5);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; font-weight: 800; color: white; flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .portal-user-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+        .portal-user-sub { font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 0.15rem; }
+        .portal-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem; }
+        .portal-tabs { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.5rem; }
+        .portal-tab {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.85rem 1.4rem;
+            background: transparent; color: rgba(255,255,255,0.6);
+            border: none; border-bottom: 3px solid transparent;
+            cursor: pointer; font-family: inherit; font-weight: 600;
+            font-size: 0.85rem; transition: 0.2s; white-space: nowrap;
+        }
+        .portal-tab svg { opacity: 0.7; }
+        .portal-tab.active { color: white; border-bottom-color: var(--secondary); background: rgba(255,255,255,0.06); }
+        .portal-tab.active svg { opacity: 1; }
+        .portal-tab:hover:not(.active) { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); }
+        .portal-body { padding: 2rem 0; }
+        .portal-panel { display: none; }
+        .portal-panel.active { display: block; }
+
+        /* Stats row */
+        .portal-stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+        .portal-stat {
+            background: white; border-radius: var(--radius); padding: 1.2rem 1.4rem;
+            border: 1px solid var(--border-color);
+            display: flex; align-items: center; gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .portal-stat-icon {
+            width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .portal-stat-icon.blue { background: var(--primary-light); color: var(--primary); }
+        .portal-stat-icon.green { background: #d4f5f0; color: #006b5e; }
+        .portal-stat-icon.amber { background: #fff3cd; color: #856404; }
+        .portal-stat-icon.slate { background: #e2e8f0; color: #475569; }
+        .portal-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); line-height: 1; }
+        .portal-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+        /* Cards */
+        .portal-card {
+            background: white; border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color); overflow: hidden;
+            box-shadow: var(--shadow-sm); margin-bottom: 1.2rem;
+        }
+        .portal-card-header {
+            padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-light);
+        }
+        .portal-card-header h4 { font-family: 'Playfair Display', serif; color: var(--primary-dark); font-size: 1rem; }
+        .portal-card-body { padding: 0; }
+
+        /* Agend items */
+        .agend-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap; gap: 0.8rem; transition: background 0.15s;
+        }
+        .agend-item:last-child { border-bottom: none; }
+        .agend-item:hover { background: var(--bg-light); }
+        .agend-item-left { display: flex; align-items: center; gap: 1rem; flex: 1; }
+        .agend-item-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--primary-light); color: var(--primary);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .agend-info strong { display: block; font-size: 0.9rem; color: var(--primary-dark); }
+        .agend-info span { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; }
+        .agend-status {
+            padding: 0.28rem 0.85rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 0.3rem;
+        }
+        .status-confirmado { background: #d4f5f0; color: #006b5e; }
+        .status-pendente { background: #fff3cd; color: #856404; }
+        .status-concluido { background: #e2e8f0; color: #475569; }
+
+        /* Exam items */
+        .exam-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap; gap: 0.8rem; transition: background 0.15s;
+        }
+        .exam-item:last-child { border-bottom: none; }
+        .exam-item:hover { background: var(--bg-light); }
+        .exam-item-left { display: flex; align-items: center; gap: 1rem; flex: 1; }
+        .exam-item-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: #d4f5f0; color: #006b5e;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .exam-info strong { display: block; font-size: 0.9rem; color: var(--primary-dark); }
+        .exam-info span { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; display: block; }
+
+        .btn-download {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: var(--primary-light); color: var(--primary);
+            padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem;
+            font-weight: 700; border: none; cursor: pointer; font-family: inherit;
+            transition: 0.2s; white-space: nowrap;
+        }
+        .btn-download:hover { background: var(--primary); color: white; }
+        .portal-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+
+
+        /* ====== SERVIÇOS (CARROSSEL) ====== */
+        .services-section { padding: 5rem 0; background: var(--white); }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+        .section-header-text h2 { font-size: 2.4rem; color: var(--primary-dark); }
+        .section-header-text p { color: var(--text-muted); margin-top: 0.5rem; }
+
+        .carousel-wrapper { position: relative; }
+        .carousel-track {
+            display: flex; gap: 1.5rem;
+            overflow-x: auto; padding: 1rem 0.5rem 1.5rem;
+            scrollbar-width: none; scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-60%);
+            width: 48px; height: 48px;
+            background: var(--white); border: 1px solid var(--border-color);
+            border-radius: 50%; cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); box-shadow: var(--shadow-md); transition: var(--transition);
+        }
+        .carousel-btn:hover { background: var(--primary); color: white; }
+        .carousel-btn.prev { left: -24px; }
+        .carousel-btn.next { right: -24px; }
+
+        .service-card {
+            min-width: 300px; background: var(--bg-light);
+            border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+            overflow: hidden; transition: var(--transition); cursor: pointer;
+            scroll-snap-align: start;
+        }
+        .service-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+        .service-card-img { height: 170px; overflow: hidden; }
+        .service-card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .service-card:hover .service-card-img img { transform: scale(1.06); }
+        .service-card-body { padding: 1.5rem; }
+        .icon-box {
+            width: 46px; height: 46px; background: var(--primary-light);
+            color: var(--primary); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .service-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .service-card-body p { font-size: 0.88rem; color: var(--text-muted); }
+        .service-card-body .arrow-link {
+            margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.4rem;
+            color: var(--primary); font-weight: 700; font-size: 0.85rem;
+            transition: gap 0.2s;
+        }
+        .service-card:hover .arrow-link { gap: 0.8rem; }
+
+        /* ====== NÚMEROS ====== */
+        .stats-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+        .stat-card { text-align: center; padding: 2.5rem 1rem; }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 800; color: white; line-height: 1; }
+        .stat-number span { color: var(--secondary); }
+        .stat-label { margin-top: 0.7rem; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+        .stat-divider { width: 40px; height: 3px; background: var(--secondary); border-radius: 2px; margin: 0.8rem auto; }
+
+        /* ====== DEPOIMENTOS ====== */
+        .testimonials-section { padding: 5rem 0; background: var(--bg-light); }
+        .testimonials-carousel { position: relative; overflow: hidden; margin-top: 2.5rem; }
+        .testimonials-track { display: flex; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+        .testimonial-slide { min-width: 100%; }
+        .testimonials-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .testimonial-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 2rem; border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm); transition: var(--transition);
+        }
+        .testimonial-card:hover { box-shadow: var(--shadow-md); }
+        .testi-stars { color: var(--accent); margin-bottom: 1rem; display: flex; gap: 0.2rem; }
+        .testi-text { font-style: italic; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; font-size: 0.95rem; }
+        .testi-author { display: flex; align-items: center; gap: 1rem; }
+        .testi-avatar {
+            width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+            background: var(--primary-light); flex-shrink: 0;
+        }
+        .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .testi-name { font-weight: 700; font-size: 0.9rem; }
+        .testi-role { font-size: 0.8rem; color: var(--text-muted); }
+        .testi-nav { display: flex; justify-content: center; gap: 0.6rem; margin-top: 2rem; }
+        .testi-dot { width: 8px; height: 8px; background: var(--border-color); border-radius: 50%; border: none; cursor: pointer; transition: 0.3s; }
+        .testi-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+
+        /* ====== MÉDICOS ====== */
+        .doctors-section { padding: 5rem 0; background: var(--white); }
+        .doctors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+        .doctor-card {
+            border-radius: var(--radius-lg); overflow: hidden;
+            border: 1px solid var(--border-color); background: var(--white);
+            transition: var(--transition); cursor: pointer;
+        }
+        .doctor-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-5px); }
+        .doctor-card-img { height: 220px; overflow: hidden; position: relative; }
+        .doctor-card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .doctor-card:hover .doctor-card-img img { transform: scale(1.05); }
+        .doctor-badge {
+            position: absolute; bottom: 1rem; left: 1rem;
+            background: var(--primary); color: white;
+            padding: 0.3rem 0.8rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700;
+        }
+        .doctor-card-body { padding: 1.3rem; }
+        .doctor-card-body h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.3rem; }
+        .doctor-card-body p { font-size: 0.82rem; color: var(--text-muted); }
+
+        /* ====== CONVÊNIOS ====== */
+        .convenios-section { padding: 4rem 0; background: var(--bg-light); }
+        .convenios-track-wrapper { overflow: hidden; margin-top: 2rem; }
+        .convenios-track {
+            display: flex; gap: 1.5rem;
+            overflow-x: auto; padding: 0.5rem 0;
+            scrollbar-width: none;
+        }
+        .convenios-track::-webkit-scrollbar { display: none; }
+        .convenio-badge {
+            flex-shrink: 0; background: white; border: 1px solid var(--border-color);
+            border-radius: var(--radius); padding: 1rem 1.8rem;
+            font-weight: 700; font-size: 0.9rem; color: var(--text-main);
+            transition: var(--transition); cursor: default; white-space: nowrap;
+        }
+        .convenio-badge:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+        /* ====== CTA ====== */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0a4f8c 0%, #00c2b3 100%);
+            text-align: center;
+        }
+        .cta-section h2 { font-size: 2.8rem; color: white; margin-bottom: 1rem; }
+        .cta-section p { color: rgba(255,255,255,0.85); font-size: 1.1rem; max-width: 560px; margin: 0 auto 2rem; }
+        .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-white { background: white; color: var(--primary) !important; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; cursor: pointer; transition: var(--transition); border: none; font-family: inherit; font-size: 1rem; }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+        /* ====== PÁGINAS INTERNAS ====== */
+        #service-detail-page, #scheduling-page, #institutional-page, #login-page {
+            display: none; background: var(--bg-light); min-height: 100vh; padding-bottom: 5rem;
+        }
+        .section-hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white; padding: 4.5rem 0 8rem;
+            position: relative; overflow: hidden;
+        }
+        .section-hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 120px;
+            background: linear-gradient(to top, var(--bg-light), transparent);
+        }
+        .section-hero-pattern {
+            position: absolute; inset: 0; opacity: 0.04;
+            background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%);
+            background-size: 30px 30px;
+        }
+        .btn-back-link {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            color: rgba(255,255,255,0.75); text-decoration: none; font-weight: 600;
+            margin-bottom: 1.5rem; cursor: pointer; transition: var(--transition);
+            background: none; border: none; font-family: inherit; font-size: 0.9rem;
+        }
+        .btn-back-link:hover { color: white; transform: translateX(-6px); }
+        .page-content-wrapper { margin-top: -6rem; position: relative; z-index: 10; }
+        .glass-card {
+            background: white; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .content-grid { display: grid; gap: 2rem; padding: 3rem; }
+        .card-inner {
+            background: var(--bg-light); padding: 1.5rem;
+            border-radius: var(--radius); border: 1px solid var(--border-color);
+        }
+        .card-inner h4 { margin-bottom: 0.4rem; }
+
+        /* ====== AGENDAMENTO ====== */
+        .scheduling-form, .login-form { padding: 3rem; max-width: 760px; margin: 0 auto; }
+        .form-row { display: grid; gap: 1.2rem; }
+        .form-row-2 { grid-template-columns: 1fr 1fr; }
+        .form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .form-group { margin-bottom: 1.4rem; }
+        .form-group label {
+            display: block; margin-bottom: 0.5rem;
+            font-weight: 700; font-size: 0.85rem;
+            color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 0.85rem 1.1rem;
+            border: 1.5px solid var(--border-color); border-radius: 10px;
+            font-size: 0.95rem; font-family: inherit;
+            transition: var(--transition); background: var(--bg-light); color: var(--text-main);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary); outline: none;
+            box-shadow: 0 0 0 4px var(--primary-light); background: white;
+        }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-divider { border: none; border-top: 1px solid var(--border-color); margin: 2rem 0; }
+        .form-title { font-size: 1.3rem; color: var(--primary-dark); margin-bottom: 0.4rem; }
+        .form-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+        .schedule-steps { display: flex; gap: 0; margin-bottom: 2.5rem; }
+        .schedule-step {
+            flex: 1; padding: 0.8rem; text-align: center;
+            border-bottom: 3px solid var(--border-color);
+            font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
+            transition: 0.3s; cursor: pointer;
+        }
+        .schedule-step.active { border-color: var(--primary); color: var(--primary); }
+        .schedule-step.done { border-color: var(--secondary); color: var(--secondary); }
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        .time-slots { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .time-slot {
+            padding: 0.55rem 1rem; border-radius: 8px;
+            border: 1.5px solid var(--border-color); font-size: 0.85rem;
+            font-weight: 600; cursor: pointer; transition: 0.2s; background: var(--bg-light);
+            font-family: inherit;
+        }
+        .time-slot:hover, .time-slot.selected { background: var(--primary); color: white; border-color: var(--primary); }
+        .step-nav { display: flex; justify-content: space-between; margin-top: 2rem; }
+        .success-message { text-align: center; padding: 3rem; }
+        .success-icon { width: 80px; height: 80px; background: #d4f5f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--secondary); }
+        .success-message h3 { font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 0.5rem; }
+        .success-message p { color: var(--text-muted); }
+        .booking-summary { background: var(--primary-light); border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; }
+        .booking-summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(10,79,140,0.1); font-size: 0.9rem; }
+        .booking-summary-row:last-child { border-bottom: none; }
+        .booking-summary-row strong { color: var(--primary-dark); }
+
+        /* ====== LOGIN ====== */
+        .login-tabs { display: flex; border-bottom: 1px solid var(--border-color); }
+        .login-tab {
+            flex: 1; padding: 1.2rem; text-align: center;
+            font-weight: 700; font-size: 0.9rem; cursor: pointer;
+            border-bottom: 3px solid transparent; transition: 0.3s;
+            color: var(--text-muted); border: none; background: none; font-family: inherit;
+            margin-bottom: -1px;
+        }
+        .login-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .login-panel { display: none; padding: 2.5rem; }
+        .login-panel.active { display: block; }
+        .login-input-group { position: relative; margin-bottom: 1.4rem; }
+        .login-input-group label { display: block; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-dark); }
+        .login-input-group input { width: 100%; padding: 0.9rem 1.1rem 0.9rem 3rem; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; font-family: inherit; transition: var(--transition); }
+        .login-input-group input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 4px var(--primary-light); }
+        .login-input-icon { position: absolute; bottom: 0.9rem; left: 1rem; color: var(--text-muted); }
+        .login-footer { text-align: center; margin-top: 1.5rem; font-size: 0.88rem; color: var(--text-muted); }
+        .login-footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+        .login-help { background: var(--primary-light); padding: 0.8rem 1.2rem; border-radius: 10px; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--primary-dark); display: flex; gap: 0.5rem; align-items: flex-start; }
+
+        /* ====== INSTITUCIONAL ====== */
+        .inst-content { padding: 3rem; }
+        .inst-content h3 { font-size: 1.5rem; color: var(--primary-dark); margin-bottom: 1rem; }
+        .inst-content p { color: var(--text-muted); margin-bottom: 1rem; line-height: 1.8; }
+        .inst-content img { border-radius: var(--radius-lg); width: 100%; }
+        .history-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .milestone { display: flex; gap: 1.2rem; margin-bottom: 1.5rem; align-items: flex-start; }
+        .milestone-year { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--primary); min-width: 60px; }
+        .milestone-text h5 { font-weight: 700; margin-bottom: 0.25rem; }
+        .milestone-text p { font-size: 0.88rem; color: var(--text-muted); }
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .team-card { background: var(--bg-light); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); }
+        .team-card-img { height: 200px; overflow: hidden; }
+        .team-card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .team-card-body { padding: 1.3rem; }
+        .team-card-body h4 { font-family: 'Playfair Display', serif; margin-bottom: 0.3rem; }
+        .team-card-body .role { font-size: 0.8rem; color: var(--secondary); font-weight: 700; }
+        .team-card-body p { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
+        .units-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .unit-card { background: var(--bg-light); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--border-color); }
+        .unit-card h4 { color: var(--primary); margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+        .unit-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .unit-badge { display: inline-block; background: var(--primary-light); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.78rem; font-weight: 700; margin-top: 0.5rem; }
+        .convenios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .convenio-card { background: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; transition: var(--transition); }
+        .convenio-card:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--primary-dark); color: white;
+            padding: 5rem 0 2rem; margin-top: auto;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-logo { display: flex; align-items: center; gap: 0.8rem; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; margin-bottom: 1.2rem; }
+        .footer-logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--secondary), #00e5d5); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .footer-col p { color: rgba(255,255,255,0.6); font-size: 0.88rem; line-height: 1.7; }
+        .footer-col h4 { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--secondary); margin-bottom: 1.5rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.7rem; }
+        .footer-col ul li a, .footer-col ul li button {
+            color: rgba(255,255,255,0.65); text-decoration: none;
+            font-size: 0.88rem; transition: 0.2s; background: none;
+            border: none; cursor: pointer; font-family: inherit; padding: 0;
+        }
+        .footer-col ul li a:hover, .footer-col ul li button:hover { color: white; padding-left: 4px; }
+        .contact-item { display: flex; gap: 0.8rem; margin-bottom: 1rem; color: rgba(255,255,255,0.65); font-size: 0.88rem; align-items: center; }
+        .contact-icon { width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .social-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+        .social-icon {
+            width: 38px; height: 38px; background: rgba(255,255,255,0.08);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.7); transition: var(--transition); text-decoration: none;
+        }
+        .social-icon:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+        .footer-bottom {
+            padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.82rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-certifications { display: flex; gap: 0.8rem; }
+        .cert-badge {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.6); padding: 0.3rem 0.8rem;
+            border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+        }
+
+        /* --- Hamburguer button (oculto no desktop, visível no mobile) --- */
+        #mobile-menu-btn {
+            display: none; align-items: center; justify-content: center;
+            width: 42px; height: 42px; background: none;
+            border: 1.5px solid var(--border-color); border-radius: 10px;
+            cursor: pointer; color: var(--primary); flex-shrink: 0;
+            transition: var(--transition);
+        }
+        #mobile-menu-btn:hover { background: var(--primary-light); }
+        #mobile-close-btn {
+            background: rgba(255,255,255,0.12); border: none;
+            color: white; width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem; line-height: 1; flex-shrink: 0;
+            transition: background 0.2s;
+        }
+        #mobile-close-btn:hover { background: rgba(255,255,255,0.22); }
+
+        /* Drawer mobile — oculto no desktop */
+        #mobile-drawer { display: none; }
+        .nav-overlay { display: none; }
+
+        /* ============================================================
+           RESPONSIVIDADE
+           ============================================================ */
+
+        /* --- Tablet largo (≤1100px) --- */
+        @media (max-width: 1100px) {
+            .navbar { gap: 1rem; }
+            .search-container { max-width: 200px; }
+            .nav-links { gap: 0; }
+            .nav-item { padding: 0.5rem 0.75rem; font-size: 0.82rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+            .portal-stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* --- Tablet (≤900px) --- */
+        @media (max-width: 900px) {
+            /* Topbar */
+            .topbar-right { display: none; }
+
+            /* Navbar — hamburguer */
+            .search-container { display: none; }
+            .nav-links { display: none !important; }
+
+            /* Overlay */
+            .nav-overlay {
+                position: fixed; inset: 0;
+                background: rgba(6,42,80,0.45); z-index: 9400;
+            }
+            .nav-overlay.open { display: block; }
+
+            /* Drawer lateral */
+            #mobile-drawer {
+                display: flex; flex-direction: column;
+                position: fixed; top: 0; right: 0; bottom: 0;
+                width: 300px; max-width: 85vw;
+                background: white; z-index: 9500;
+                box-shadow: -8px 0 40px rgba(6,42,80,0.18);
+                transform: translateX(100%);
+                transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);
+            }
+            #mobile-drawer.open { transform: translateX(0); }
+
+            .nav-drawer-header {
+                display: flex; align-items: center; justify-content: space-between;
+                padding: 1.1rem 1.4rem;
+                background: var(--primary-dark); flex-shrink: 0;
+            }
+            .nav-drawer-logo {
+                font-family: 'Playfair Display', serif; font-weight: 800;
+                font-size: 1.2rem; color: white;
+                display: flex; align-items: center; gap: 0.6rem;
+            }
+            .drawer-body { flex: 1; overflow-y: auto; }
+            .drawer-item {
+                width: 100%; text-align: left; padding: 1rem 1.4rem;
+                background: none; border: none; border-bottom: 1px solid var(--border-color);
+                font-family: inherit; font-size: 0.95rem; font-weight: 600;
+                color: var(--text-main); cursor: pointer;
+                display: flex; align-items: center; justify-content: space-between;
+                transition: background 0.15s;
+            }
+            .drawer-item:hover { background: var(--primary-light); color: var(--primary); }
+            .drawer-group { border-bottom: 1px solid var(--border-color); }
+            .drawer-group .drawer-item { border-bottom: none; }
+            .drawer-sub { display: none; background: var(--bg-light); }
+            .drawer-sub.open { display: block; }
+            .drawer-sub-item {
+                width: 100%; text-align: left; padding: 0.8rem 1.4rem 0.8rem 2.2rem;
+                background: none; border: none; border-top: 1px solid var(--border-color);
+                font-family: inherit; font-size: 0.88rem; font-weight: 500;
+                color: var(--text-muted); cursor: pointer; transition: background 0.15s;
+            }
+            .drawer-sub-item:hover { background: var(--primary-light); color: var(--primary); }
+            .drawer-schedule {
+                display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+                width: calc(100% - 2.8rem); margin: 1.2rem 1.4rem;
+                padding: 0.9rem; background: var(--primary); color: white;
+                border: none; border-radius: 50px; font-family: inherit;
+                font-size: 0.95rem; font-weight: 700; cursor: pointer;
+                box-shadow: 0 4px 14px rgba(10,79,140,0.3); transition: 0.2s;
+            }
+            .drawer-schedule:hover { background: var(--primary-dark); }
+
+            /* Hamburguer button */
+            #mobile-menu-btn { display: flex; }
+
+            /* Hero */
+            .hero-slide { height: 420px; }
+            .hero-slide-text { padding: 0 1.5rem; max-width: 90%; }
+            .hero-slide-text h1 { font-size: 2.2rem; }
+            .hero-slide-text p { font-size: 0.95rem; }
+
+            /* Sections */
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0; }
+            .stat-card { padding: 2rem 1rem; }
+            .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-inner { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .history-grid { grid-template-columns: 1fr; }
+            .history-grid img { order: -1; }
+            .convenios-grid { grid-template-columns: repeat(2, 1fr); }
+            .units-grid { grid-template-columns: 1fr; }
+
+            /* Form */
+            .form-row-2 { grid-template-columns: 1fr; }
+            .form-row-3 { grid-template-columns: 1fr; }
+            .scheduling-form, .login-form { padding: 2rem 1.5rem; }
+
+            /* Portal */
+            .portal-stats-row { grid-template-columns: repeat(2, 1fr); }
+            .portal-two-col { grid-template-columns: 1fr; }
+            .portal-tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+            .portal-tab { white-space: nowrap; font-size: 0.8rem; padding: 0.75rem 1rem; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+
+            /* Detail page */
+            #detail-main-card > div { grid-template-columns: 1fr !important; }
+            #detail-main-card img { min-height: 220px !important; order: -1; }
+
+            /* Cookie */
+            #cookie-banner { flex-direction: column; gap: 1rem; padding: 1.2rem 1.5rem; }
+        }
+
+        /* --- Mobile (≤600px) --- */
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+
+            /* Topbar */
+            .topbar { display: none; }
+
+            /* Navbar */
+            .logo { font-size: 1.3rem; }
+            .logo-icon { width: 36px; height: 36px; }
+            header { padding: 0.7rem 0; }
+
+            /* Hero */
+            .hero-slide { height: 340px; }
+            .hero-slide-text h1 { font-size: 1.7rem; }
+            .hero-slide-text p { display: none; }
+            .hero-slide-btns { gap: 0.6rem; }
+            .btn-lg { padding: 0.75rem 1.5rem !important; font-size: 0.9rem !important; }
+            .hero-nav-btn { width: 40px; height: 40px; }
+            .hero-dots { bottom: 1rem; }
+
+            /* Sections */
+            .services-section { padding: 3rem 0; }
+            .stats-section { padding: 3rem 0; }
+            .doctors-section { padding: 3rem 0; }
+            .testimonials-section { padding: 3rem 0; }
+            .cta-section { padding: 3rem 0; }
+            .cta-section h2 { font-size: 2rem; }
+            .cta-section p { font-size: 0.95rem; }
+            .cta-btns { flex-direction: column; align-items: center; }
+
+            .section-header-text h2 { font-size: 1.9rem; }
+            .stat-number { font-size: 2.8rem; }
+            .doctors-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .doctor-card-img { height: 160px; }
+            .team-grid { grid-template-columns: 1fr; }
+
+            /* Carousel service cards */
+            .service-card { min-width: 260px; }
+
+            /* Page heroes */
+            .section-hero { padding: 3rem 0 6rem; }
+            .section-hero h2 { font-size: 1.8rem !important; }
+
+            /* Agendamento steps */
+            .schedule-steps { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+            .schedule-step { font-size: 0.72rem; padding: 0.7rem 0.5rem; white-space: nowrap; }
+            .time-slots { gap: 0.5rem; }
+            .time-slot { padding: 0.45rem 0.75rem; font-size: 0.8rem; }
+
+            /* Login */
+            .login-tab { font-size: 0.8rem; padding: 0.9rem 0.75rem; }
+
+            /* Portal */
+            .portal-stats-row { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+            .portal-stat { padding: 1rem; }
+            .portal-stat-num { font-size: 1.5rem; }
+            .portal-tab { padding: 0.65rem 0.8rem; font-size: 0.75rem; }
+            .portal-tab svg { display: none; }
+            .portal-header { padding: 1.5rem 0 0; }
+            .agend-item, .exam-item { gap: 0.6rem; }
+            .agend-item-icon, .exam-item-icon { display: none; }
+
+            /* Inst content */
+            .inst-content { padding: 1.5rem; }
+            .content-grid { padding: 1.5rem; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            footer { padding: 3rem 0 2rem; }
+            .footer-certifications { justify-content: center; }
+
+            /* Acessibility btn */
+            #a11y-btn { width: 48px; height: 48px; bottom: 1.2rem; right: 1.2rem; }
+            #a11y-panel { right: 1rem; bottom: 5.5rem; width: 220px; }
+
+            /* Cookie */
+            .cookie-btns { width: 100%; justify-content: stretch; }
+            .cookie-accept, .cookie-decline { flex: 1; text-align: center; }
+        }
+
+        /* --- Mobile pequeno (≤380px) --- */
+        @media (max-width: 380px) {
+            .hero-slide { height: 280px; }
+            .hero-slide-text h1 { font-size: 1.45rem; }
+            .doctors-grid { grid-template-columns: 1fr; }
+            .portal-stats-row { grid-template-columns: 1fr 1fr; }
+            .schedule-step { font-size: 0.65rem; }
+        }
+
+        /* ====== TELAS GRANDES (≥1600px) ====== */
+        @media (min-width: 1600px) {
+            .container { max-width: 1560px; padding: 0 3rem; }
+
+            /* Hero mais alto e impactante */
+            .hero-slide { height: 700px; }
+            .hero-slide-text { max-width: 680px; padding: 0 5rem; }
+            .hero-slide-text h1 { font-size: 4rem; }
+            .hero-slide-text p { font-size: 1.2rem; }
+
+            /* Navbar com mais respiro */
+            .logo { font-size: 1.8rem; }
+            .logo-icon { width: 50px; height: 50px; }
+            .search-container { max-width: 380px; }
+            .nav-item { font-size: 0.95rem; padding: 0.65rem 1.2rem; }
+
+            /* Topbar */
+            .topbar { font-size: 0.9rem; }
+
+            /* Serviços: mais cards visíveis */
+            .service-card { min-width: 340px; }
+            .service-card-img { height: 200px; }
+            .service-card-body h3 { font-size: 1.35rem; }
+
+            /* Stats */
+            .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 3rem; }
+            .stat-number { font-size: 4.2rem; }
+            .stat-card { padding: 3rem 1.5rem; }
+
+            /* Médicos: 5 colunas em telas muito largas */
+            .doctors-grid { grid-template-columns: repeat(5, 1fr); gap: 2rem; }
+            .doctor-card-img { height: 260px; }
+            .doctors-section { padding: 6rem 0; }
+
+            /* Depoimentos: mais espaço */
+            .testimonials-inner { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+            .testimonial-card { padding: 2.5rem; }
+            .testi-text { font-size: 1rem; }
+
+            /* Seções com mais padding */
+            .services-section { padding: 7rem 0; }
+            .stats-section { padding: 7rem 0; }
+            .testimonials-section { padding: 7rem 0; }
+            .cta-section { padding: 7rem 0; }
+            .convenios-section { padding: 6rem 0; }
+
+            /* Section headers maiores */
+            .section-header-text h2 { font-size: 3rem; }
+            .section-header-text p { font-size: 1.05rem; }
+            .section-tag { font-size: 0.85rem; padding: 0.5rem 1.2rem; }
+
+            /* CTA */
+            .cta-section h2 { font-size: 3.5rem; }
+            .cta-section p { font-size: 1.2rem; max-width: 680px; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 5rem; }
+            footer { padding: 6rem 0 2.5rem; }
+            .footer-col p { font-size: 0.95rem; }
+            .footer-col ul li a, .footer-col ul li button { font-size: 0.95rem; }
+            .contact-item { font-size: 0.95rem; }
+
+            /* Conteúdo interno */
+            .section-hero { padding: 5.5rem 0 9rem; }
+            .scheduling-form, .login-form { max-width: 900px; padding: 4rem; }
+            .inst-content { padding: 4rem; }
+            .content-grid { padding: 4rem; }
+            .glass-card { border-radius: 28px; }
+
+            /* Carousel botões mais visíveis */
+            .carousel-btn { width: 56px; height: 56px; }
+            .carousel-btn.prev { left: -28px; }
+            .carousel-btn.next { right: -28px; }
+
+            /* Portal */
+            .portal-stats-row { gap: 1.5rem; }
+            .portal-stat { padding: 1.5rem 1.8rem; }
+            .portal-stat-num { font-size: 2.2rem; }
+
+            /* Convenios */
+            .convenio-badge { padding: 1.2rem 2.2rem; font-size: 1rem; }
+        }
+
+        /* ====== TELAS MUITO GRANDES (≥1920px) ====== */
+        @media (min-width: 1920px) {
+            .container { max-width: 1800px; padding: 0 4rem; }
+
+            .hero-slide { height: 800px; }
+            .hero-slide-text h1 { font-size: 4.8rem; }
+            .hero-slide-text { max-width: 780px; padding: 0 6rem; }
+
+            /* 6 colunas de médicos em ultra-wide */
+            .doctors-grid { grid-template-columns: repeat(6, 1fr); }
+            .service-card { min-width: 380px; }
+
+            .stats-section { padding: 8rem 0; }
+            .stat-number { font-size: 5rem; }
+
+            .section-header-text h2 { font-size: 3.5rem; }
+            .cta-section h2 { font-size: 4rem; }
+
+            footer { padding: 7rem 0 3rem; }
+            .footer-grid { gap: 6rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Acessibilidade: skip link -->
+<a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+<!-- Cookie Banner -->
+<div id="cookie-banner" role="dialog" aria-label="Política de cookies" style="display:none;">
+    <p>🍪 Utilizamos cookies para melhorar sua experiência, personalizar conteúdo e analisar nosso tráfego. Ao continuar navegando, você concorda com nossa <a href="#" onclick="return false;">Política de Privacidade</a> e o uso de cookies.</p>
+    <div class="cookie-btns">
+        <button class="cookie-accept" onclick="acceptCookies()">Aceitar todos</button>
+        <button class="cookie-decline" onclick="declineCookies()">Apenas essenciais</button>
+    </div>
+</div>
+
+<!-- Overlay do menu mobile -->
+<div class="nav-overlay" id="nav-overlay" onclick="closeMobileMenu()"></div>
+
+<!-- Botão de Acessibilidade -->
+<button id="a11y-btn" aria-label="Opções de acessibilidade" onclick="toggleA11y()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="1.5"/><path d="M7 8h10M12 8v4m0 4v4M9 12l-2 4M15 12l2 4"/></svg>
+</button>
+<div id="a11y-panel" role="dialog" aria-label="Painel de acessibilidade">
+    <div class="a11y-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="1.5"/><path d="M7 8h10M12 8v4m0 4v4M9 12l-2 4M15 12l2 4"/></svg>
+        Acessibilidade
+    </div>
+    <div class="a11y-group">
+        <label>Tamanho da fonte</label>
+        <div class="a11y-btns">
+            <button class="a11y-btn-opt" onclick="setFontSize('default')">A</button>
+            <button class="a11y-btn-opt" onclick="setFontSize('lg')">A+</button>
+            <button class="a11y-btn-opt" onclick="setFontSize('xl')">A++</button>
+        </div>
+    </div>
+    <div class="a11y-group">
+        <label>Contraste</label>
+        <div class="a11y-btns">
+            <button class="a11y-btn-opt" onclick="setContrast('default')">Normal</button>
+            <button class="a11y-btn-opt" onclick="setContrast('high')">Alto</button>
+        </div>
+    </div>
+    <div class="a11y-group">
+        <label>Atalhos</label>
+        <div class="a11y-btns" style="flex-direction: column; align-items: flex-start;">
+            <button class="a11y-btn-opt" style="width: 100%;" onclick="openScheduling(); toggleA11y()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.35rem;vertical-align:middle;"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                Agendar Consulta
+            </button>
+            <button class="a11y-btn-opt" style="width: 100%; margin-top: 0.4rem;" onclick="openLogin('paciente'); toggleA11y()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.35rem;vertical-align:middle;"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                Portal do Paciente
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Topbar -->
+<div class="topbar" aria-label="Informações de contato rápido">
+    <div class="container">
+        <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+            <a href="tel:+551140041234"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12 19.79 19.79 0 0 1 1.14 3.18 2 2 0 0 1 3.11 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.99 5.99l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(11) 4004-1234</a>
+            <a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Plantão 24h</a>
+        </div>
+        <div class="topbar-right">
+            <a href="#">Resultado de Exames</a>
+            <a href="#" onclick="openLogin('paciente'); return false;">Portal do Paciente</a>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header role="banner">
+    <div class="container">
+        <nav class="navbar" role="navigation" aria-label="Menu principal">
+            <a href="#" class="logo" onclick="goHome(); return false;" aria-label="Hospital São Mateus - Página Inicial">
+                <div class="logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="2" width="6" height="20" rx="3" fill="white"/><rect x="2" y="9" width="20" height="6" rx="3" fill="white"/></svg>
+                </div>
+                São Mateus
+            </a>
+
+            <div class="search-container" role="search">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" placeholder="Buscar especialidade, médico..." aria-label="Buscar no site" id="search-input" oninput="handleSearch(this.value)">
+            </div>
+
+            <!-- Nav desktop -->
+            <div class="nav-links" role="list">
+                <button class="nav-item" onclick="goHome()">Início</button>
+                <div class="dropdown">
+                    <button class="nav-item">Institucional <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="openInstitutional('sobre');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>Sobre o Hospital</a>
+                        <a href="#" onclick="openInstitutional('corpo');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Corpo Clínico</a>
+                        <a href="#" onclick="openInstitutional('unidades');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Nossas Unidades</a>
+                        <a href="#" onclick="openInstitutional('convenios');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>Convênios</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="nav-item">Serviços <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="openDetail('lab');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11"/></svg></span>Análises Clínicas</a>
+                        <a href="#" onclick="openDetail('cardio');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Cardiologia</a>
+                        <a href="#" onclick="openDetail('radio');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>Exames de Imagem</a>
+                        <a href="#" onclick="openDetail('vacin');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4-14 14H4v-4Z"/></svg></span>Centro de Vacinação</a>
+                        <a href="#" onclick="openDetail('tele');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></span>Telemedicina</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="nav-item" style="border:1.5px solid var(--primary);color:var(--primary);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg> Entrar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="openLogin('paciente');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span>Portal do Paciente</a>
+                        <a href="#" onclick="openLogin('medico');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/></svg></span>Área do Médico</a>
+                        <a href="#" onclick="openLogin('tiss');return false;"><span class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>Portal TISS</a>
+                    </div>
+                </div>
+                <button class="nav-item btn-schedule" onclick="openScheduling()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    Agendar Agora
+                </button>
+            </div>
+
+            <!-- Hamburguer (só mobile) -->
+            <button id="mobile-menu-btn" onclick="openMobileMenu()" aria-label="Abrir menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- ====== DRAWER MOBILE (separado do header) ====== -->
+<div id="mobile-drawer" aria-label="Menu mobile" role="navigation">
+    <div class="nav-drawer-header">
+        <div class="nav-drawer-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="2" width="6" height="20" rx="3" fill="white"/><rect x="2" y="9" width="20" height="6" rx="3" fill="white"/></svg>
+            São Mateus
+        </div>
+        <button id="mobile-close-btn" onclick="closeMobileMenu()" aria-label="Fechar menu">&#x2715;</button>
+    </div>
+    <div class="drawer-body">
+        <button class="drawer-item" onclick="goHome();closeMobileMenu()">Início</button>
+        <div class="drawer-group">
+            <button class="drawer-item drawer-toggle" onclick="toggleDrawerGroup(this)">
+                Institucional <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="drawer-sub">
+                <button class="drawer-sub-item" onclick="openInstitutional('sobre');closeMobileMenu()">Sobre o Hospital</button>
+                <button class="drawer-sub-item" onclick="openInstitutional('corpo');closeMobileMenu()">Corpo Clínico</button>
+                <button class="drawer-sub-item" onclick="openInstitutional('unidades');closeMobileMenu()">Nossas Unidades</button>
+                <button class="drawer-sub-item" onclick="openInstitutional('convenios');closeMobileMenu()">Convênios</button>
+            </div>
+        </div>
+        <div class="drawer-group">
+            <button class="drawer-item drawer-toggle" onclick="toggleDrawerGroup(this)">
+                Serviços <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="drawer-sub">
+                <button class="drawer-sub-item" onclick="openDetail('lab');closeMobileMenu()">Análises Clínicas</button>
+                <button class="drawer-sub-item" onclick="openDetail('cardio');closeMobileMenu()">Cardiologia</button>
+                <button class="drawer-sub-item" onclick="openDetail('radio');closeMobileMenu()">Exames de Imagem</button>
+                <button class="drawer-sub-item" onclick="openDetail('vacin');closeMobileMenu()">Centro de Vacinação</button>
+                <button class="drawer-sub-item" onclick="openDetail('tele');closeMobileMenu()">Telemedicina</button>
+            </div>
+        </div>
+        <div class="drawer-group">
+            <button class="drawer-item drawer-toggle" onclick="toggleDrawerGroup(this)">
+                Entrar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="drawer-sub">
+                <button class="drawer-sub-item" onclick="openLogin('paciente');closeMobileMenu()">Portal do Paciente</button>
+                <button class="drawer-sub-item" onclick="openLogin('medico');closeMobileMenu()">Área do Médico</button>
+                <button class="drawer-sub-item" onclick="openLogin('tiss');closeMobileMenu()">Portal TISS</button>
+            </div>
+        </div>
+        <button class="drawer-schedule" onclick="openScheduling();closeMobileMenu()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Agendar Agora
+        </button>
+    </div>
+</div>
+
+<main id="main-content">
+<!-- ====== HOME ====== -->
+<div id="home-content">
+
+    <!-- Hero Carrossel -->
+    <section class="hero-carousel" aria-label="Destaques do Hospital São Mateus">
+        <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=1600" alt="Equipe médica do Hospital São Mateus">
+                <div class="hero-slide-overlay">
+                    <div class="hero-slide-text" style="padding-left: calc((100vw - 1380px)/2 + 2rem);">
+                        <div class="section-tag">Referência em Saúde</div>
+                        <h1>Tecnologia de ponta, cuidado humano.</h1>
+                        <p>Agende seus exames e consultas com a melhor equipe médica da região. Atendimento 24h, todos os dias.</p>
+                        <div class="hero-slide-btns">
+                            <button class="btn-schedule btn-lg" onclick="openScheduling()">Agendar Agora</button>
+                            <button class="btn-outline btn-lg" onclick="openInstitutional('sobre')">Conheça o Hospital</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&q=80&w=1600" alt="Laboratório de última geração">
+                <div class="hero-slide-overlay">
+                    <div class="hero-slide-text" style="padding-left: calc((100vw - 1380px)/2 + 2rem);">
+                        <div class="section-tag">Diagnóstico Preciso</div>
+                        <h1>Laboratório 100% automatizado e resultados rápidos.</h1>
+                        <p>Mais de 500 tipos de exames com laudos digitais entregues em até 24 horas.</p>
+                        <div class="hero-slide-btns">
+                            <button class="btn-schedule btn-lg" onclick="openDetail('lab')">Saiba Mais</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1600" alt="Telemedicina São Mateus">
+                <div class="hero-slide-overlay">
+                    <div class="hero-slide-text" style="padding-left: calc((100vw - 1380px)/2 + 2rem);">
+                        <div class="section-tag">Novo</div>
+                        <h1>Consulte-se de onde você estiver.</h1>
+                        <p>Nossa plataforma de telemedicina conecta você a especialistas em tempo real, de forma segura.</p>
+                        <div class="hero-slide-btns">
+                            <button class="btn-schedule btn-lg" onclick="openDetail('tele')">Agendar Teleconsulta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="hero-nav-btn next" onclick="slideHero(1)" aria-label="Próximo slide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="hero-dots" role="tablist" aria-label="Slides do carrossel">
+            <button class="hero-dot active" onclick="goToSlide(0)" aria-label="Slide 1" role="tab"></button>
+            <button class="hero-dot" onclick="goToSlide(1)" aria-label="Slide 2" role="tab"></button>
+            <button class="hero-dot" onclick="goToSlide(2)" aria-label="Slide 3" role="tab"></button>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services-section" aria-labelledby="services-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-text">
+                    <div class="section-tag">O que oferecemos</div>
+                    <h2 id="services-heading">Nossas Especialidades</h2>
+                    <p>Atendimento completo com equipamentos de última geração</p>
+                </div>
+                <button class="btn-outline" onclick="openInstitutional('servicos')">Ver todos os serviços →</button>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev" onclick="scrollCarousel('servicesTrack', -1)" aria-label="Anterior">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <div class="carousel-track" id="servicesTrack" role="list">
+                    <div class="service-card" onclick="openDetail('lab')" role="listitem" tabindex="0" aria-label="Laboratório Central">
+                        <div class="service-card-img">
+                            <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&q=80&w=600" alt="Laboratório de análises clínicas">
+                        </div>
+                        <div class="service-card-body">
+                            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11"/></svg></div>
+                            <h3>Laboratório</h3>
+                            <p>Análises clínicas com alta precisão e resultados em até 24h.</p>
+                            <div class="arrow-link">Saiba mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="openDetail('cardio')" role="listitem" tabindex="0" aria-label="Cardiologia">
+                        <div class="service-card-img">
+                            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&q=80&w=600" alt="Cardiologia e monitoramento cardíaco">
+                        </div>
+                        <div class="service-card-body">
+                            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                            <h3>Cardiologia</h3>
+                            <p>Cuidado completo para o seu coração com tecnologia avançada.</p>
+                            <div class="arrow-link">Saiba mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="openDetail('radio')" role="listitem" tabindex="0" aria-label="Radiologia">
+                        <div class="service-card-img">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=600" alt="Exames de radiologia e ressonância magnética">
+                        </div>
+                        <div class="service-card-body">
+                            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                            <h3>Radiologia</h3>
+                            <p>Diagnóstico por imagem de alta resolução com baixa radiação.</p>
+                            <div class="arrow-link">Saiba mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="openDetail('vacin')" role="listitem" tabindex="0" aria-label="Vacinação">
+                        <div class="service-card-img">
+                            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=600" alt="Centro de vacinação e imunização">
+                        </div>
+                        <div class="service-card-body">
+                            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4-14 14H4v-4Z"/><path d="m14.5 5.5 4 4"/></svg></div>
+                            <h3>Vacinação</h3>
+                            <p>Centro de imunização completo para todas as fases da vida.</p>
+                            <div class="arrow-link">Saiba mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="openDetail('tele')" role="listitem" tabindex="0" aria-label="Telemedicina">
+                        <div class="service-card-img">
+                            <img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&q=80&w=600" alt="Consulta médica online por telemedicina">
+                        </div>
+                        <div class="service-card-body">
+                            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+                            <h3>Telemedicina</h3>
+                            <p>Consultas online seguras com nossos especialistas.</p>
+                            <div class="arrow-link">Saiba mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="scrollCarousel('servicesTrack', 1)" aria-label="Próximo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Números -->
+    <section class="stats-section" aria-labelledby="stats-heading">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">25<span>+</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Anos de excelência médica</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">120<span>k+</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Pacientes atendidos por ano</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">200<span>+</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Médicos especializados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><span>#</span>1</div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Certificação ONA 3 na região</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Médicos em destaque -->
+    <section class="doctors-section" aria-labelledby="doctors-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-text">
+                    <div class="section-tag">Quem cuida de você</div>
+                    <h2 id="doctors-heading">Corpo Clínico</h2>
+                    <p>Especialistas reconhecidos nacional e internacionalmente</p>
+                </div>
+                <button class="btn-outline" onclick="openInstitutional('corpo')">Ver todos os médicos →</button>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card" onclick="openInstitutional('corpo')" tabindex="0" aria-label="Dr. Arnaldo Silva, Cardiologista Chefe">
+                    <div class="doctor-card-img">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400" alt="Dr. Arnaldo Silva">
+                        <div class="doctor-badge">Cardiologia</div>
+                    </div>
+                    <div class="doctor-card-body">
+                        <h4>Dr. Arnaldo Silva</h4>
+                        <p>Cardiologista Chefe — CRM 12.345</p>
+                    </div>
+                </div>
+                <div class="doctor-card" onclick="openInstitutional('corpo')" tabindex="0" aria-label="Dra. Elena Vasquez, Diretora Clínica">
+                    <div class="doctor-card-img">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400" alt="Dra. Elena Vasquez">
+                        <div class="doctor-badge">Clínica Geral</div>
+                    </div>
+                    <div class="doctor-card-body">
+                        <h4>Dra. Elena Vasquez</h4>
+                        <p>Diretora Clínica — CRM 23.456</p>
+                    </div>
+                </div>
+                <div class="doctor-card" onclick="openInstitutional('corpo')" tabindex="0" aria-label="Dr. Ricardo Mendes, Radiologista">
+                    <div class="doctor-card-img">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400" alt="Dr. Ricardo Mendes">
+                        <div class="doctor-badge">Radiologia</div>
+                    </div>
+                    <div class="doctor-card-body">
+                        <h4>Dr. Ricardo Mendes</h4>
+                        <p>Radiologista Sênior — CRM 34.567</p>
+                    </div>
+                </div>
+                <div class="doctor-card" onclick="openInstitutional('corpo')" tabindex="0" aria-label="Dra. Fernanda Costa, Pediatra">
+                    <div class="doctor-card-img">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" alt="Dra. Fernanda Costa">
+                        <div class="doctor-badge">Pediatria</div>
+                    </div>
+                    <div class="doctor-card-body">
+                        <h4>Dra. Fernanda Costa</h4>
+                        <p>Pediatra — CRM 45.678</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials-section" aria-labelledby="testi-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-text">
+                    <div class="section-tag">O que dizem nossos pacientes</div>
+                    <h2 id="testi-heading">Avaliações</h2>
+                </div>
+                <div style="display: flex; gap: 0.7rem;">
+                    <button class="carousel-btn prev" style="position:static; transform:none;" onclick="slideTestimonials(-1)" aria-label="Depoimento anterior">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="carousel-btn next" style="position:static; transform:none;" onclick="slideTestimonials(1)" aria-label="Próximo depoimento">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="testimonials-carousel">
+                <div class="testimonials-track" id="testiTrack">
+                    <div class="testimonial-slide">
+                        <div class="testimonials-inner">
+                            <div class="testimonial-card">
+                                <div class="testi-stars">★★★★★</div>
+                                <p class="testi-text">"Atendimento impecável do início ao fim. Os médicos são extremamente atenciosos e toda a equipe transmite segurança e profissionalismo."</p>
+                                <div class="testi-author">
+                                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Maria S."></div>
+                                    <div><div class="testi-name">Maria Santos</div><div class="testi-role">Paciente — Cardiologia</div></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="testi-stars">★★★★★</div>
+                                <p class="testi-text">"Fiz meu check-up completo aqui. Resultados entregues no dia seguinte pelo aplicativo. Estrutura moderna e limpíssima. Recomendo!"</p>
+                                <div class="testi-author">
+                                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="Carlos M."></div>
+                                    <div><div class="testi-name">Carlos Meireles</div><div class="testi-role">Paciente — Laboratório</div></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="testi-stars">★★★★★</div>
+                                <p class="testi-text">"A telemedicina do São Mateus salvou meu dia. Consultei com a especialista em 20 minutos sem sair de casa. Receita digital na hora."</p>
+                                <div class="testi-author">
+                                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100" alt="Ana P."></div>
+                                    <div><div class="testi-name">Ana Paula</div><div class="testi-role">Paciente — Telemedicina</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonials-inner">
+                            <div class="testimonial-card">
+                                <div class="testi-stars">★★★★★</div>
+                                <p class="testi-text">"Levei minha filha para a vacinação e fui muito bem recebida. A enfermeira foi super gentil com ela, que saiu sem chorar. Ótima experiência!"</p>
+                                <div class="testi-author">
+                                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?auto=format&fit=crop&q=80&w=100" alt="Lúcia T."></div>
+                                    <div><div class="testi-name">Lúcia Teixeira</div><div class="testi-role">Responsável — Vacinação</div></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="testi-stars">★★★★★</div>
+                                <p class="testi-text">"Realizei ressonância magnética e fiquei impressionado com a qualidade dos equipamentos. O laudo chegou em menos de 24 horas. Perfeito!"</p>
+                                <div class="testi-author">
+                                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" alt="Paulo R."></div>
+                                    <div><div class="testi-name">Paulo Ramos</div><div class="testi-role">Paciente — Radiologia</div></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="testi-stars">★★★★★</div>
+                                <p class="testi-text">"Agendei online em menos de 5 minutos. Fui atendida no horário exato. Estrutura excelente, médicos competentes. Meu hospital de confiança!"</p>
+                                <div class="testi-author">
+                                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=100" alt="Renata F."></div>
+                                    <div><div class="testi-name">Renata Figueiredo</div><div class="testi-role">Paciente — Clínica Geral</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-nav" role="tablist">
+                <button class="testi-dot active" onclick="goToTestimonial(0)" aria-label="Grupo de depoimentos 1" role="tab"></button>
+                <button class="testi-dot" onclick="goToTestimonial(1)" aria-label="Grupo de depoimentos 2" role="tab"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Convênios -->
+    <section class="convenios-section" aria-labelledby="convenios-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-text">
+                    <div class="section-tag">Parcerias</div>
+                    <h2 id="convenios-heading">Convênios Atendidos</h2>
+                </div>
+                <button class="btn-outline" onclick="openInstitutional('convenios')">Ver todos →</button>
+            </div>
+            <div class="convenios-track-wrapper">
+                <div class="convenios-track" id="conveniosTrack">
+                    <div class="convenio-badge">Bradesco Saúde</div>
+                    <div class="convenio-badge">SulAmérica</div>
+                    <div class="convenio-badge">Amil</div>
+                    <div class="convenio-badge">Porto Seguro</div>
+                    <div class="convenio-badge">Unimed</div>
+                    <div class="convenio-badge">Omint</div>
+                    <div class="convenio-badge">Allianz Saúde</div>
+                    <div class="convenio-badge">Care Plus</div>
+                    <div class="convenio-badge">Hapvida</div>
+                    <div class="convenio-badge">NotreDame</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+        <div class="container">
+            <h2 id="cta-heading">Sua saúde não pode esperar.</h2>
+            <p>Agende agora sua consulta ou exame com facilidade. Em menos de 5 minutos, você garante seu horário.</p>
+            <div class="cta-btns">
+                <button class="btn-white" onclick="openScheduling()">
+                    <span style="display:flex; align-items:center; gap:0.5rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                        Agendar Consulta
+                    </span>
+                </button>
+                <button class="btn-outline btn-lg" style="border-color:rgba(255,255,255,0.5); color:white !important;" onclick="openLogin('paciente')">Portal do Paciente</button>
+            </div>
+        </div>
+    </section>
+
+</div><!-- /home-content -->
+
+<!-- ====== PÁGINA DETALHE SERVIÇO ====== -->
+<section id="service-detail-page">
+    <div class="section-hero">
+        <div class="section-hero-pattern"></div>
+        <div class="container" style="position:relative; z-index:1;">
+            <button class="btn-back-link" onclick="goHome()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                Voltar ao Início
+            </button>
+            <div id="detail-header-text"></div>
+        </div>
+    </div>
+    <div class="container page-content-wrapper">
+        <div class="glass-card" id="detail-main-card"></div>
+    </div>
+</section>
+
+<!-- ====== PÁGINA AGENDAMENTO ====== -->
+<section id="scheduling-page">
+    <div class="section-hero">
+        <div class="section-hero-pattern"></div>
+        <div class="container" style="position:relative; z-index:1;">
+            <button class="btn-back-link" onclick="goHome()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                Cancelar
+            </button>
+            <div class="section-tag">Hospital São Mateus</div>
+            <h2 style="font-size:2.6rem; font-weight:800; color:white; margin-top: 0.5rem;">Solicitar Agendamento</h2>
+        </div>
+    </div>
+    <div class="container page-content-wrapper">
+        <div class="glass-card">
+            <div class="schedule-steps" role="tablist">
+                <div class="schedule-step active" id="step-tab-1" onclick="goToStep(1)" role="tab">1. Serviço</div>
+                <div class="schedule-step" id="step-tab-2" onclick="goToStep(2)" role="tab">2. Data & Hora</div>
+                <div class="schedule-step" id="step-tab-3" onclick="goToStep(3)" role="tab">3. Dados Pessoais</div>
+                <div class="schedule-step" id="step-tab-4" onclick="goToStep(4)" role="tab">4. Confirmação</div>
+            </div>
+            <div class="scheduling-form">
+
+                <!-- Etapa 1 -->
+                <div class="step-content active" id="step-1">
+                    <p class="form-title">Qual serviço você precisa?</p>
+                    <p class="form-subtitle">Selecione a especialidade ou tipo de exame desejado.</p>
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label for="specialty-select">Especialidade</label>
+                            <select id="specialty-select" onchange="updateSummary()">
+                                <option value="">Selecione...</option>
+                                <option value="lab">Laboratório / Análises Clínicas</option>
+                                <option value="cardio">Cardiologia</option>
+                                <option value="radio">Radiologia / Exames de Imagem</option>
+                                <option value="vacin">Vacinação</option>
+                                <option value="tele">Telemedicina</option>
+                                <option value="ortopedia">Ortopedia</option>
+                                <option value="neuro">Neurologia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="unidade-select">Unidade</label>
+                            <select id="unidade-select" onchange="updateSummary()">
+                                <option value="">Selecione...</option>
+                                <option value="central">Unidade Central (Matriz)</option>
+                                <option value="jardins">Unidade Diagnóstica Jardins</option>
+                                <option value="tele">Online (Telemedicina)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="convenio-select">Convênio</label>
+                        <select id="convenio-select" onchange="updateSummary()">
+                            <option value="">Selecione seu convênio...</option>
+                            <option value="particular">Particular</option>
+                            <option value="bradesco">Bradesco Saúde</option>
+                            <option value="sulameric">SulAmérica</option>
+                            <option value="amil">Amil</option>
+                            <option value="porto">Porto Seguro</option>
+                            <option value="unimed">Unimed</option>
+                            <option value="omint">Omint</option>
+                            <option value="allianz">Allianz Saúde</option>
+                        </select>
+                    </div>
+                    <div class="step-nav">
+                        <span></span>
+                        <button class="btn-schedule" onclick="nextStep(1)" style="padding: 0.85rem 2rem;">Próximo →</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="step-content" id="step-2">
+                    <p class="form-title">Escolha a data e horário</p>
+                    <p class="form-subtitle">Selecione sua preferência e escolha um horário disponível.</p>
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label for="data-input">Data Preferencial</label>
+                            <input type="date" id="data-input" onchange="updateSummary()">
+                        </div>
+                        <div class="form-group">
+                            <label>Turno de Preferência</label>
+                            <select id="turno-select" onchange="updateSummary()">
+                                <option value="">Qualquer horário</option>
+                                <option value="manha">Manhã (07h – 12h)</option>
+                                <option value="tarde">Tarde (12h – 18h)</option>
+                                <option value="noite">Noite (18h – 22h)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Horários Disponíveis</label>
+                        <div class="time-slots" id="timeSlots">
+                            <button class="time-slot" onclick="selectTime(this)">07:30</button>
+                            <button class="time-slot" onclick="selectTime(this)">08:00</button>
+                            <button class="time-slot" onclick="selectTime(this)">08:30</button>
+                            <button class="time-slot" onclick="selectTime(this)">09:00</button>
+                            <button class="time-slot" onclick="selectTime(this)">09:30</button>
+                            <button class="time-slot" onclick="selectTime(this)">10:00</button>
+                            <button class="time-slot" onclick="selectTime(this)">10:30</button>
+                            <button class="time-slot" onclick="selectTime(this)">11:00</button>
+                            <button class="time-slot" onclick="selectTime(this)">14:00</button>
+                            <button class="time-slot" onclick="selectTime(this)">14:30</button>
+                            <button class="time-slot" onclick="selectTime(this)">15:00</button>
+                            <button class="time-slot" onclick="selectTime(this)">16:00</button>
+                        </div>
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn-outline" onclick="nextStep(-1)">← Voltar</button>
+                        <button class="btn-schedule" onclick="nextStep(2)" style="padding: 0.85rem 2rem;">Próximo →</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="step-content" id="step-3">
+                    <p class="form-title">Seus dados pessoais</p>
+                    <p class="form-subtitle">Preencha os campos para confirmar o agendamento.</p>
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label for="nome-input">Nome Completo *</label>
+                            <input type="text" id="nome-input" placeholder="Ex: João da Silva" required onchange="updateSummary()">
+                        </div>
+                        <div class="form-group">
+                            <label for="cpf-input">CPF *</label>
+                            <input type="text" id="cpf-input" placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label for="email-input">E-mail *</label>
+                            <input type="email" id="email-input" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tel-input">Telefone / WhatsApp *</label>
+                            <input type="tel" id="tel-input" placeholder="(11) 99999-9999" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="obs-input">Observações (opcional)</label>
+                        <input type="text" id="obs-input" placeholder="Ex: necessidade de acompanhante, preparo especial...">
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn-outline" onclick="nextStep(-1)">← Voltar</button>
+                        <button class="btn-schedule" onclick="nextStep(3)" style="padding: 0.85rem 2rem;">Confirmar Dados →</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 4 - Resumo -->
+                <div class="step-content" id="step-4">
+                    <p class="form-title">Confirme seu agendamento</p>
+                    <p class="form-subtitle">Verifique os detalhes antes de enviar a solicitação.</p>
+                    <div class="booking-summary" id="booking-summary">
+                        <div class="booking-summary-row"><span>Especialidade</span><strong id="sum-specialty">—</strong></div>
+                        <div class="booking-summary-row"><span>Unidade</span><strong id="sum-unidade">—</strong></div>
+                        <div class="booking-summary-row"><span>Data</span><strong id="sum-data">—</strong></div>
+                        <div class="booking-summary-row"><span>Horário</span><strong id="sum-hora">—</strong></div>
+                        <div class="booking-summary-row"><span>Convênio</span><strong id="sum-convenio">—</strong></div>
+                        <div class="booking-summary-row"><span>Paciente</span><strong id="sum-nome">—</strong></div>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 1.5rem;">Nossa equipe confirmará seu agendamento por e-mail e WhatsApp em até 2 horas.</p>
+                    <div class="step-nav">
+                        <button class="btn-outline" onclick="nextStep(-1)">← Editar</button>
+                        <button class="btn-schedule" onclick="submitScheduling()" style="padding: 0.85rem 2.5rem; font-size: 1rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.4rem;"><polyline points="20 6 9 17 4 12"/></svg>
+                            Confirmar Agendamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sucesso -->
+                <div class="step-content" id="step-success">
+                    <div class="success-message">
+                        <div class="success-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <h3>Solicitação enviada com sucesso!</h3>
+                        <p>Nossa equipe entrará em contato em até 2 horas para confirmar seu agendamento.</p>
+                        <button class="btn-schedule" style="margin-top: 2rem; padding: 0.9rem 2.5rem;" onclick="goHome()">Voltar ao Início</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== PÁGINA INSTITUCIONAL ====== -->
+<section id="institutional-page">
+    <div class="section-hero">
+        <div class="section-hero-pattern"></div>
+        <div class="container" style="position:relative; z-index:1;">
+            <button class="btn-back-link" onclick="goHome()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                Voltar ao Início
+            </button>
+            <div id="inst-header-text"></div>
+        </div>
+    </div>
+    <div class="container page-content-wrapper">
+        <div class="glass-card" id="inst-main-content"></div>
+    </div>
+</section>
+
+<!-- ====== PÁGINA LOGIN ====== -->
+<section id="login-page">
+    <div class="section-hero">
+        <div class="section-hero-pattern"></div>
+        <div class="container" style="position:relative; z-index:1;">
+            <button class="btn-back-link" onclick="goHome()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                Voltar ao Início
+            </button>
+            <h2 style="font-size:2.4rem; font-weight:800; color:white;">Área de Acesso</h2>
+        </div>
+    </div>
+    <div class="container page-content-wrapper">
+        <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+            <div class="login-tabs" role="tablist">
+                <button class="login-tab active" id="tab-paciente" onclick="switchLogin('paciente')" role="tab" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                    Paciente
+                </button>
+                <button class="login-tab" id="tab-medico" onclick="switchLogin('medico')" role="tab" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                    Médico
+                </button>
+                <button class="login-tab" id="tab-tiss" onclick="switchLogin('tiss')" role="tab" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    TISS
+                </button>
+            </div>
+
+            <div class="login-panel active" id="panel-paciente" role="tabpanel">
+                <div class="login-help">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    Acesse seus resultados de exames, histórico de consultas e agendamentos.
+                </div>
+                <div class="login-input-group">
+                    <label for="login-cpf">CPF</label>
+                    <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                    <input type="text" id="login-cpf" placeholder="000.000.000-00" autocomplete="username">
+                </div>
+                <div class="login-input-group">
+                    <label for="login-senha">Senha</label>
+                    <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input type="password" id="login-senha" placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <button class="btn-schedule" style="width:100%; padding:1rem; font-size:1rem; justify-content:center; display:flex; align-items:center; gap:0.5rem;" onclick="handleLogin('paciente')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                    Entrar no Portal
+                </button>
+                <div class="login-footer">
+                    <a href="#" onclick="showAlert('Funcionalidade de recuperação em desenvolvimento.'); return false;">Esqueci minha senha</a>
+                    &nbsp;·&nbsp;
+                    <a href="#" onclick="showAlert('Cadastro disponível na recepção ou pelo (11) 4004-1234.'); return false;">Primeiro acesso</a>
+                </div>
+            </div>
+
+            <div class="login-panel" id="panel-medico" role="tabpanel">
+                <div class="login-help" style="background: #fff3e0; color: #7c4700;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                    Acesso restrito. Disponível apenas em dispositivos autorizados pela TI hospitalar.
+                </div>
+                <div class="login-input-group">
+                    <label for="login-crm">CRM</label>
+                    <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/></svg>
+                    <input type="text" id="login-crm" placeholder="Número do CRM">
+                </div>
+                <div class="login-input-group">
+                    <label for="login-senha-med">Senha</label>
+                    <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input type="password" id="login-senha-med" placeholder="••••••••">
+                </div>
+                <button class="btn-schedule" style="width:100%; padding:1rem; font-size:1rem; background: var(--primary-dark); display:flex; justify-content:center; align-items:center; gap:0.5rem;" onclick="handleLogin('medico')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                    Acessar Sistema Hospitalar
+                </button>
+            </div>
+
+            <div class="login-panel" id="panel-tiss" role="tabpanel">
+                <div class="login-help">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    Portal para operadoras de saúde. Faturamento, guias e arquivos XML no padrão TISS 3.05.
+                </div>
+                <div class="login-input-group">
+                    <label>Usuário da Operadora</label>
+                    <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    <input type="text" placeholder="ID da Operadora">
+                </div>
+                <div class="login-input-group">
+                    <label>Chave de Acesso TISS</label>
+                    <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input type="password" placeholder="Senha TISS">
+                </div>
+                <button class="btn-schedule" style="width:100%; padding:1rem; font-size:1rem; display:flex; justify-content:center; align-items:center; gap:0.5rem;" onclick="handleLogin('tiss')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                    Entrar no Sistema TISS
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ====== PORTAL DO PACIENTE ====== -->
+<section id="portal-page">
+    <div class="portal-header">
+        <div class="container">
+            <div class="portal-topbar">
+                <div class="portal-user">
+                    <div class="portal-avatar" id="portal-avatar-initials">JS</div>
+                    <div>
+                        <div class="portal-user-name" id="portal-user-name">João da Silva</div>
+                        <div class="portal-user-sub" id="portal-user-sub">CPF: •••.•••.•••-00 · Paciente São Mateus</div>
+                    </div>
+                </div>
+                <button class="btn-back-link" onclick="logoutPortal()" style="margin-bottom:0; align-self:center; display:inline-flex; align-items:center; gap:0.5rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    Sair
+                </button>
+            </div>
+            <div class="portal-tabs" role="tablist">
+                <button class="portal-tab active" onclick="switchPortal('dashboard')" role="tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></svg>
+                    Resumo
+                </button>
+                <button class="portal-tab" onclick="switchPortal('agendamentos')" role="tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    Agendamentos
+                </button>
+                <button class="portal-tab" onclick="switchPortal('exames')" role="tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                    Resultados de Exames
+                </button>
+                <button class="portal-tab" onclick="switchPortal('perfil')" role="tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                    Meu Perfil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container portal-body">
+
+        <!-- Dashboard -->
+        <div class="portal-panel active" id="portal-dashboard">
+            <div class="portal-stats-row">
+                <div class="portal-stat">
+                    <div class="portal-stat-icon blue">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    </div>
+                    <div><div class="portal-stat-num">3</div><div class="portal-stat-label">Agendamentos ativos</div></div>
+                </div>
+                <div class="portal-stat">
+                    <div class="portal-stat-icon green">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div><div class="portal-stat-num">7</div><div class="portal-stat-label">Exames realizados</div></div>
+                </div>
+                <div class="portal-stat">
+                    <div class="portal-stat-icon amber">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div><div class="portal-stat-num">2</div><div class="portal-stat-label">Resultados disponíveis</div></div>
+                </div>
+                <div class="portal-stat">
+                    <div class="portal-stat-icon slate">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div><div class="portal-stat-num">0</div><div class="portal-stat-label">Pendências</div></div>
+                </div>
+            </div>
+
+            <div class="portal-two-col">
+                <div class="portal-card">
+                    <div class="portal-card-header">
+                        <h4>Próximo Agendamento</h4>
+                        <button class="btn-download" onclick="openScheduling()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                            Novo
+                        </button>
+                    </div>
+                    <div class="portal-card-body">
+                        <div class="agend-item">
+                            <div class="agend-item-left">
+                                <div class="agend-item-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                </div>
+                                <div class="agend-info">
+                                    <strong>Cardiologia — Dr. Arnaldo Silva</strong>
+                                    <span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                                        15/04/2025 às 09:30 · Unidade Central
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="agend-status status-confirmado">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                Confirmado
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-card-header"><h4>Último Resultado Disponível</h4></div>
+                    <div class="portal-card-body">
+                        <div class="exam-item">
+                            <div class="exam-item-left">
+                                <div class="exam-item-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                </div>
+                                <div class="exam-info">
+                                    <strong>Hemograma Completo</strong>
+                                    <span>Laboratório Central · 05/04/2025</span>
+                                </div>
+                            </div>
+                            <button class="btn-download" onclick="showAlert('PDF baixado com sucesso!')">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                Baixar PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agendamentos -->
+        <div class="portal-panel" id="portal-agendamentos">
+            <div class="portal-card">
+                <div class="portal-card-header">
+                    <h4>Meus Agendamentos</h4>
+                    <button class="btn-download" onclick="openScheduling()">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                        Novo Agendamento
+                    </button>
+                </div>
+                <div class="portal-card-body">
+                    <div class="agend-item">
+                        <div class="agend-item-left">
+                            <div class="agend-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                            <div class="agend-info"><strong>Cardiologia — Dr. Arnaldo Silva</strong><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="3" x2="21" y1="10" y2="10"/></svg>15/04/2025 às 09:30 · Unidade Central</span></div>
+                        </div>
+                        <span class="agend-status status-confirmado"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Confirmado</span>
+                    </div>
+                    <div class="agend-item">
+                        <div class="agend-item-left">
+                            <div class="agend-item-icon" style="background:#e8f2ff;color:var(--primary);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11"/></svg></div>
+                            <div class="agend-info"><strong>Laboratório — Hemograma + Colesterol</strong><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="3" x2="21" y1="10" y2="10"/></svg>22/04/2025 às 07:30 · Unidade Jardins</span></div>
+                        </div>
+                        <span class="agend-status status-pendente"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Aguardando</span>
+                    </div>
+                    <div class="agend-item">
+                        <div class="agend-item-left">
+                            <div class="agend-item-icon" style="background:#e0f2fe;color:#0369a1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+                            <div class="agend-info"><strong>Telemedicina — Clínica Geral</strong><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="3" x2="21" y1="10" y2="10"/></svg>28/04/2025 às 14:00 · Online</span></div>
+                        </div>
+                        <span class="agend-status status-confirmado"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Confirmado</span>
+                    </div>
+                    <div class="agend-item">
+                        <div class="agend-item-left">
+                            <div class="agend-item-icon" style="background:#e2e8f0;color:#475569;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                            <div class="agend-info"><strong>Radiologia — Ultrassonografia Abdominal</strong><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="3" x2="21" y1="10" y2="10"/></svg>03/03/2025 às 10:00 · Unidade Central</span></div>
+                        </div>
+                        <span class="agend-status status-concluido">Concluído</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exames -->
+        <div class="portal-panel" id="portal-exames">
+            <div class="portal-card">
+                <div class="portal-card-header"><h4>Resultados de Exames</h4></div>
+                <div class="portal-card-body">
+                    <div class="exam-item">
+                        <div class="exam-item-left">
+                            <div class="exam-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                            <div class="exam-info"><strong>Hemograma Completo</strong><span>Laboratório Central · 05/04/2025 · Laudo disponível</span></div>
+                        </div>
+                        <button class="btn-download" onclick="showAlert('Laudo do Hemograma baixado!')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Baixar PDF</button>
+                    </div>
+                    <div class="exam-item">
+                        <div class="exam-item-left">
+                            <div class="exam-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                            <div class="exam-info"><strong>Perfil Lipídico Completo</strong><span>Laboratório Central · 05/04/2025 · Laudo disponível</span></div>
+                        </div>
+                        <button class="btn-download" onclick="showAlert('Laudo do Lipidograma baixado!')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Baixar PDF</button>
+                    </div>
+                    <div class="exam-item">
+                        <div class="exam-item-left">
+                            <div class="exam-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                            <div class="exam-info"><strong>Ultrassonografia Abdominal</strong><span>Centro de Imagem · 03/03/2025 · Laudo disponível</span></div>
+                        </div>
+                        <button class="btn-download" onclick="showAlert('Laudo da Ultrassonografia baixado!')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Baixar PDF</button>
+                    </div>
+                    <div class="exam-item">
+                        <div class="exam-item-left">
+                            <div class="exam-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                            <div class="exam-info"><strong>Eletrocardiograma (ECG)</strong><span>Cardiologia · 15/01/2025 · Laudo disponível</span></div>
+                        </div>
+                        <button class="btn-download" onclick="showAlert('Laudo do ECG baixado!')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Baixar PDF</button>
+                    </div>
+                    <div class="exam-item">
+                        <div class="exam-item-left">
+                            <div class="exam-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                            <div class="exam-info"><strong>TSH / T4 Livre (Tireoide)</strong><span>Laboratório Central · 10/12/2024 · Laudo disponível</span></div>
+                        </div>
+                        <button class="btn-download" onclick="showAlert('Laudo da Tireoide baixado!')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Baixar PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil -->
+        <div class="portal-panel" id="portal-perfil">
+            <div class="portal-two-col">
+                <div>
+                    <div class="portal-card">
+                        <div class="portal-card-header">
+                            <h4>Dados Pessoais</h4>
+                        </div>
+                        <div class="portal-card-body" style="padding:1.5rem;">
+                            <div class="form-row form-row-2" style="margin-bottom:1.2rem;">
+                                <div class="form-group" style="margin-bottom:0;"><label>Nome Completo</label><input type="text" id="perfil-nome" value="João da Silva"></div>
+                                <div class="form-group" style="margin-bottom:0;"><label>Data de Nascimento</label><input type="date" value="1985-06-20"></div>
+                            </div>
+                            <div class="form-row form-row-2" style="margin-bottom:1.2rem;">
+                                <div class="form-group" style="margin-bottom:0;"><label>CPF</label><input type="text" value="•••.•••.•••-00" disabled></div>
+                                <div class="form-group" style="margin-bottom:0;"><label>Telefone</label><input type="tel" placeholder="(11) 99999-9999"></div>
+                            </div>
+                            <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+                            <div class="form-group"><label>Convênio Principal</label>
+                                <select><option>Particular</option><option selected>Bradesco Saúde</option><option>Unimed</option><option>Amil</option></select>
+                            </div>
+                            <button class="btn-schedule" style="padding:0.8rem 1.8rem;" onclick="showAlert('Dados salvos com sucesso!')">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.4rem;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                Salvar Alterações
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="portal-card">
+                        <div class="portal-card-header"><h4>Segurança</h4></div>
+                        <div class="portal-card-body" style="padding:1.5rem;">
+                            <div class="form-group"><label>Senha Atual</label><input type="password" placeholder="••••••••"></div>
+                            <div class="form-group"><label>Nova Senha</label><input type="password" placeholder="••••••••"></div>
+                            <div class="form-group"><label>Confirmar Nova Senha</label><input type="password" placeholder="••••••••"></div>
+                            <button class="btn-schedule" style="padding:0.8rem 1.8rem;" onclick="showAlert('Senha alterada com sucesso!')">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.4rem;"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Alterar Senha
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="footer-logo" onclick="goHome(); return false;">
+                    <div class="footer-logo-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="2" width="6" height="20" rx="3" fill="white"/><rect x="2" y="9" width="20" height="6" rx="3" fill="white"/></svg>
+                    </div>
+                    São Mateus
+                </a>
+                <p>Hospital São Mateus. Excelência médica e atendimento humanizado há mais de 25 anos em São Paulo.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li><button onclick="showAlert('Pronto Atendimento: (11) 4004-1234 — 24h')">Pronto Atendimento</button></li>
+                    <li><button onclick="openDetail('radio')">Centro de Imagem</button></li>
+                    <li><button onclick="openDetail('lab')">Laboratório</button></li>
+                    <li><button onclick="openDetail('vacin')">Centro de Vacinação</button></li>
+                    <li><button onclick="openDetail('tele')">Telemedicina</button></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><button onclick="openInstitutional('sobre')">Sobre o Hospital</button></li>
+                    <li><button onclick="openInstitutional('corpo')">Corpo Clínico</button></li>
+                    <li><button onclick="openInstitutional('unidades')">Nossas Unidades</button></li>
+                    <li><button onclick="openInstitutional('convenios')">Convênios</button></li>
+                    <li><button onclick="showAlert('Trabalhe conosco: rh@saomateus.com.br')">Trabalhe Conosco</button></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Fale Conosco</h4>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12 19.79 19.79 0 0 1 1.14 3.18 2 2 0 0 1 3.11 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.99 5.99l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                    <span>(11) 4004-1234</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                    <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b6d5d9d8c2d7c2d9f6c0dfc2d7dadfc598d5d9db98d4c4">[email&#160;protected]</a></span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <span>Rua das Flores, 123 — São Paulo, SP</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Hospital São Mateus. Todos os direitos reservados.</p>
+            <div class="footer-certifications">
+                <span class="cert-badge">ONA 3</span>
+                <span class="cert-badge">ISO 9001</span>
+                <span class="cert-badge">JCI</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* =============================================
+   IN-MEMORY STORE (sem localStorage)
+   ============================================= */
+var vitalisUsers = {};
+var vitalisSession = null;
+
+/* =============================================
+   DADOS DE SERVIÇOS
+   ============================================= */
+var servicesData = {
+    lab: {
+        title: "Laboratório Central", badge: "Diagnóstico",
+        description: "Nosso laboratório conta com processos 100% automatizados, garantindo precisão máxima e entrega rápida dos laudos. Realizamos mais de 500 tipos de exames diferentes, com resultados disponíveis online em até 24 horas.",
+        img: "https://images.unsplash.com/photo-1579154235602-3c375747626c?auto=format&fit=crop&q=80&w=800",
+        items: ["Hemograma Completo", "Perfil Bioquímico", "Hormônios", "Microbiologia", "Coagulação", "Imunologia"]
+    },
+    cardio: {
+        title: "Cardiologia", badge: "Especialidade",
+        description: "Oferecemos monitoramento cardíaco completo com equipamentos de última geração. Nossa equipe realiza desde eletrocardiogramas até cirurgias minimamente invasivas.",
+        img: "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800",
+        items: ["Eletrocardiograma", "Ecocardiograma", "Teste Ergométrico", "Holter 24h", "MAPA", "Cateterismo"]
+    },
+    radio: {
+        title: "Radiologia & Imagem", badge: "Exames",
+        description: "Centro de diagnóstico por imagem com tecnologia de ponta e baixíssima exposição à radiação. Laudos digitais em tempo recorde.",
+        img: "https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=800",
+        items: ["Raio-X Digital", "Ultrassonografia", "Tomografia", "Ressonância Magnética", "Mamografia", "Densitometria"]
+    },
+    vacin: {
+        title: "Centro de Vacinação", badge: "Imunização",
+        description: "Centro completo de imunização para todas as idades, com atendimento humanizado e ambiente acolhedor.",
+        img: "https://images.unsplash.com/photo-1618961734760-466979ec35b0?auto=format&fit=crop&q=80&w=800",
+        items: ["Calendário Adulto", "Calendário Infantil", "Vacinas de Viagem", "Influenza", "COVID-19", "Febre Amarela"]
+    },
+    tele: {
+        title: "Telemedicina", badge: "Online",
+        description: "Plataforma de teleconsulta segura e eficiente, homologada pelo CFM. Consulte nossos especialistas de qualquer lugar.",
+        img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800",
+        items: ["Clínica Geral", "Pediatria Online", "Dermatologia", "Psiquiatria", "Nutrição", "Pronto Atendimento Online"]
+    }
+};
+
+/* =============================================
+   HERO CARROSSEL
+   ============================================= */
+var heroCurrentSlide = 0;
+var heroTotalSlides = 3;
+var heroInterval;
+
+function slideHero(dir) {
+    heroCurrentSlide = (heroCurrentSlide + dir + heroTotalSlides) % heroTotalSlides;
+    updateHeroSlide();
+    resetHeroInterval();
+}
+function goToSlide(n) {
+    heroCurrentSlide = n;
+    updateHeroSlide();
+    resetHeroInterval();
+}
+function updateHeroSlide() {
+    var el = document.getElementById('heroSlides');
+    if (el) el.style.transform = 'translateX(-' + (heroCurrentSlide * 100) + '%)';
+    document.querySelectorAll('.hero-dot').forEach(function(d, i) {
+        d.classList.toggle('active', i === heroCurrentSlide);
+    });
+}
+function resetHeroInterval() {
+    clearInterval(heroInterval);
+    heroInterval = setInterval(function() { slideHero(1); }, 5500);
+}
+heroInterval = setInterval(function() { slideHero(1); }, 5500);
+
+/* =============================================
+   CARROSSEL SERVIÇOS
+   ============================================= */
+function scrollCarousel(trackId, dir) {
+    var track = document.getElementById(trackId);
+    if (track) track.scrollBy({ left: dir * 330, behavior: 'smooth' });
+}
+
+/* =============================================
+   DEPOIMENTOS CARROSSEL
+   ============================================= */
+var testiCurrent = 0;
+function slideTestimonials(dir) {
+    var total = document.querySelectorAll('.testimonial-slide').length;
+    testiCurrent = (testiCurrent + dir + total) % total;
+    goToTestimonial(testiCurrent);
+}
+function goToTestimonial(n) {
+    testiCurrent = n;
+    var track = document.getElementById('testiTrack');
+    if (track) track.style.transform = 'translateX(-' + (n * 100) + '%)';
+    document.querySelectorAll('.testi-dot').forEach(function(d, i) {
+        d.classList.toggle('active', i === n);
+    });
+}
+
+/* =============================================
+   NAVEGAÇÃO
+   ============================================= */
+function hideAll() {
+    document.getElementById('home-content').classList.add('hidden');
+    ['service-detail-page','scheduling-page','institutional-page','login-page','portal-page'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+}
+function goHome() {
+    document.getElementById('home-content').classList.remove('hidden');
+    ['service-detail-page','scheduling-page','institutional-page','login-page','portal-page'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+    window.scrollTo(0, 0);
+}
+
+/* =============================================
+   DETALHE SERVIÇO
+   ============================================= */
+function openDetail(key) {
+    var d = servicesData[key];
+    if (!d) return;
+    var items = d.items.map(function(i) {
+        return '<span style="background:var(--primary-light);color:var(--primary);border-radius:50px;padding:0.3rem 0.9rem;font-size:0.82rem;font-weight:600;display:inline-block;margin:0.2rem;">&#10003; ' + i + '</span>';
+    }).join('');
+    document.getElementById('detail-header-text').innerHTML =
+        '<div class="section-tag">' + d.badge + '</div>' +
+        '<h2 style="font-size:2.6rem;font-weight:800;color:white;margin-top:0.5rem;">' + d.title + '</h2>';
+    document.getElementById('detail-main-card').innerHTML =
+        '<div style="display:grid;grid-template-columns:1fr 1fr;">' +
+        '<div style="padding:3rem;">' +
+        '<p style="font-size:1.05rem;color:var(--text-muted);margin-bottom:2rem;line-height:1.8;">' + d.description + '</p>' +
+        '<div style="margin-bottom:2rem;"><strong style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--primary-dark);display:block;margin-bottom:0.8rem;">O que incluímos:</strong>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">' + items + '</div></div>' +
+        '<button class="btn-schedule" style="padding:0.9rem 2rem;font-size:1rem;" onclick="openScheduling(\'' + key + '\')">Agendar ' + d.title + '</button>' +
+        '</div>' +
+        '<img src="' + d.img + '" style="width:100%;height:100%;min-height:400px;object-fit:cover;" alt="' + d.title + '">' +
+        '</div>';
+    hideAll();
+    document.getElementById('service-detail-page').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+/* =============================================
+   INSTITUCIONAL
+   ============================================= */
+var instData = {
+    servicos: {
+        title: "Nossos Servi&ccedil;os",
+        html: '<div class="inst-content"><div class="section-tag">O que oferecemos</div><h3>Especialidades e servi&ccedil;os dispon&iacute;veis</h3><p style="margin-bottom:2rem;">Atendimento completo com equipamentos de &uacute;ltima gera&ccedil;&atilde;o em todas as nossas unidades.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'lab\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&q=80&w=600" alt="Laborat&oacute;rio"></div><div class="team-card-body"><h4>Laborat&oacute;rio</h4><p class="role">An&aacute;lises Cl&iacute;nicas</p><p>Mais de 500 tipos de exames com laudos digitais em at&eacute; 24h.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'cardio\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&q=80&w=600" alt="Cardiologia"></div><div class="team-card-body"><h4>Cardiologia</h4><p class="role">Especialidade M&eacute;dica</p><p>Monitoramento card&iacute;aco completo com equipamentos de &uacute;ltima gera&ccedil;&atilde;o.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'radio\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=600" alt="Radiologia"></div><div class="team-card-body"><h4>Radiologia</h4><p class="role">Diagn&oacute;stico por Imagem</p><p>Resson&acirc;ncia, tomografia e ultrassonografia com alta defini&ccedil;&atilde;o.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'vacin\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=600" alt="Vacina&ccedil;&atilde;o"></div><div class="team-card-body"><h4>Vacina&ccedil;&atilde;o</h4><p class="role">Centro de Imuniza&ccedil;&atilde;o</p><p>Calend&aacute;rio completo para crian&ccedil;as, adultos e viajantes.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'tele\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&q=80&w=600" alt="Telemedicina"></div><div class="team-card-body"><h4>Telemedicina</h4><p class="role">Consulta Online</p><p>Atendimento com especialistas de qualquer lugar, com receita digital.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'cardio\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&q=80&w=600" alt="Ortopedia"></div><div class="team-card-body"><h4>Ortopedia</h4><p class="role">Especialidade M&eacute;dica</p><p>Cirurgias artrosc&oacute;picas e tratamento de les&otilde;es musculoesquel&eacute;ticas.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'cardio\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&q=80&w=600" alt="Neurologia"></div><div class="team-card-body"><h4>Neurologia</h4><p class="role">Especialidade M&eacute;dica</p><p>Diagn&oacute;stico e tratamento de doen&ccedil;as neurol&oacute;gicas e neurodegenerativas.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'cardio\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?auto=format&fit=crop&q=80&w=600" alt="Oncologia"></div><div class="team-card-body"><h4>Oncologia</h4><p class="role">Especialidade M&eacute;dica</p><p>Tratamento oncol&oacute;gico cl&iacute;nico com imunoterapia e quimioterapia.</p></div></div>' +
+            '<div class="team-card" style="cursor:pointer;" onclick="openDetail(\'cardio\')"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=600" alt="Check-up"></div><div class="team-card-body"><h4>Check-up Executivo</h4><p class="role">Preven&ccedil;&atilde;o</p><p>Bateria completa de exames preventivos com consulta m&eacute;dica inclusa.</p></div></div>' +
+            '</div><div style="margin-top:2rem;text-align:center;"><button class="btn-schedule" style="padding:0.9rem 2.5rem;" onclick="openScheduling()">Agendar uma especialidade</button></div></div>'
+    },
+    sobre: {
+        title: "Sobre o Hospital São Mateus",
+        html: '<div class="inst-content"><div class="history-grid"><div><div class="section-tag">Nossa Hist&oacute;ria</div><h3>25 anos cuidando de voc&ecirc;</h3><p>Fundado em 1998, o Hospital São Mateus nasceu com o prop&oacute;sito de unir a mais alta tecnologia m&eacute;dica ao calor do atendimento humano. Ao longo de 25 anos, nos tornamos refer&ecirc;ncia regional em diagn&oacute;sticos de alta complexidade.</p><p>Contamos com certifica&ccedil;&otilde;es internacionais de qualidade (ONA 3, ISO 9001 e JCI) e uma equipe de mais de 200 profissionais apaixonados.</p><div style="margin-top:2rem;"><div class="milestone"><div class="milestone-year">1998</div><div class="milestone-text"><h5>Funda&ccedil;&atilde;o</h5><p>Abertura da Unidade Central com 50 leitos.</p></div></div><div class="milestone"><div class="milestone-year">2005</div><div class="milestone-text"><h5>Certifica&ccedil;&atilde;o ONA</h5><p>Primeiro hospital da regi&atilde;o a atingir o n&iacute;vel 3.</p></div></div><div class="milestone"><div class="milestone-year">2015</div><div class="milestone-text"><h5>Expans&atilde;o Tecnol&oacute;gica</h5><p>Inugura&ccedil;&atilde;o do centro de imagem com resson&acirc;ncia 3T.</p></div></div><div class="milestone"><div class="milestone-year">2022</div><div class="milestone-text"><h5>Telemedicina</h5><p>Lan&ccedil;amento da plataforma de teleconsulta.</p></div></div></div></div><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800" alt="Hospital" style="border-radius:var(--radius-lg);width:100%;"></div><hr class="form-divider"><button class="btn-schedule" style="padding:0.9rem 2rem;" onclick="openScheduling()">Agendar uma consulta</button></div>'
+    },
+    corpo: {
+        title: "Corpo Cl&iacute;nico",
+        html: '<div class="inst-content"><div class="section-tag">Nossa equipe</div><h3>Especialistas de excel&ecirc;ncia</h3><p style="margin-bottom:2rem;">Mais de 200 m&eacute;dicos especializados, muitos com forma&ccedil;&atilde;o internacional.</p><div class="team-grid"><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400" alt="Dr. Arnaldo Silva"></div><div class="team-card-body"><h4>Dr. Arnaldo Silva</h4><p class="role">Cardiologista Chefe &middot; CRM 12.345</p><p>Especialista em cirurgias card&iacute;acas minimamente invasivas, com fellowship em Harvard.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400" alt="Dra. Elena Vasquez"></div><div class="team-card-body"><h4>Dra. Elena Vasquez</h4><p class="role">Diretora Cl&iacute;nica &middot; CRM 23.456</p><p>L&iacute;der de pesquisa em diagn&oacute;sticos laboratoriais. Doutorado pela USP.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400" alt="Dr. Ricardo Mendes"></div><div class="team-card-body"><h4>Dr. Ricardo Mendes</h4><p class="role">Radiologista S&ecirc;nior &middot; CRM 34.567</p><p>Refer&ecirc;ncia nacional em resson&acirc;ncia magn&eacute;tica. Mais de 50.000 exames realizados.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" alt="Dra. Fernanda Costa"></div><div class="team-card-body"><h4>Dra. Fernanda Costa</h4><p class="role">Pediatra &middot; CRM 45.678</p><p>Especialista em pediatria geral e neonatologia.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=400" alt="Dr. Marcos Oliveira"></div><div class="team-card-body"><h4>Dr. Marcos Oliveira</h4><p class="role">Neurologista &middot; CRM 56.789</p><p>Especialista em doen&ccedil;as neurodegenerativas e epilepsia.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&q=80&w=400" alt="Dra. Carla Ribeiro"></div><div class="team-card-body"><h4>Dra. Carla Ribeiro</h4><p class="role">Oncologista &middot; CRM 67.890</p><p>Especialista em oncologia cl&iacute;nica e imunoterapia. Fellowship no Memorial Sloan Kettering, EUA.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&q=80&w=400" alt="Dr. Paulo Nascimento"></div><div class="team-card-body"><h4>Dr. Paulo Nascimento</h4><p class="role">Ortopedista &middot; CRM 78.901</p><p>Ciru&atilde;o ortop&eacute;dico especializado em joelho e quadril.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&q=80&w=400" alt="Dra. Ana Beatriz Lima"></div><div class="team-card-body"><h4>Dra. Ana Beatriz Lima</h4><p class="role">Dermatologista &middot; CRM 89.012</p><p>Especialista em dermatologia cl&iacute;nica, cirúrgica e dermatoscopia digital.</p></div></div><div class="team-card"><div class="team-card-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=400" alt="Dr. Gustavo Ferreira"></div><div class="team-card-body"><h4>Dr. Gustavo Ferreira</h4><p class="role">Endocrinologista &middot; CRM 90.123</p><p>Especialista em diabetes, tireoide e obesidade.</p></div></div></div><div style="margin-top:2rem;text-align:center;"><button class="btn-schedule" style="padding:0.9rem 2.5rem;" onclick="openScheduling()">Agendar com um especialista</button></div></div>'
+    },
+    unidades: {
+        title: "Nossas Unidades",
+        html: '<div class="inst-content"><div class="section-tag">Onde estamos</div><h3>Unidades em S&atilde;o Paulo e Rio de Janeiro</h3><p style="margin-bottom:1.5rem;">Selecione a cidade para ver as unidades dispon&iacute;veis.</p><div style="display:flex;gap:0.8rem;margin-bottom:2rem;"><button id="city-sp" onclick="showCity(\'sp\')" style="padding:0.6rem 1.5rem;border-radius:50px;border:2px solid var(--primary);background:var(--primary);color:white;font-weight:700;cursor:pointer;font-family:inherit;font-size:0.88rem;" style=\"display:inline-flex;align-items:center;gap:0.45rem;\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>S&atilde;o Paulo</button><button id="city-rj" onclick="showCity(\'rj\')" style="padding:0.6rem 1.5rem;border-radius:50px;border:2px solid var(--border-color);background:white;color:var(--text-main);font-weight:700;cursor:pointer;font-family:inherit;font-size:0.88rem;" style=\"display:inline-flex;align-items:center;gap:0.45rem;\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>Rio de Janeiro</button></div><div id="units-sp"><div class="units-grid"><div class="unit-card"><h4>Unidade Central (Matriz)</h4><p>Rua das Flores, 123 &mdash; Centro, S&atilde;o Paulo</p><p>CEP: 01310-000 &middot; Tel: (11) 4004-1234</p><span class="unit-badge">Atendimento 24h</span></div><div class="unit-card"><h4>Unidade Diagn&oacute;stica Jardins</h4><p>Av. Paulista, 2000 &mdash; Bela Vista, S&atilde;o Paulo</p><p>CEP: 01310-300 &middot; Tel: (11) 4004-5678</p><span class="unit-badge">Seg&ndash;Sex: 06h&ndash;22h | S&aacute;b: 07h&ndash;16h</span></div><div class="unit-card"><h4>Unidade Santana</h4><p>Av. Braz Leme, 1717 &mdash; Santana, S&atilde;o Paulo</p><p>CEP: 02022-010 &middot; Tel: (11) 4004-9012</p><span class="unit-badge">Seg&ndash;Sex: 07h&ndash;20h</span></div><div class="unit-card"><h4>Unidade Santo Andr&eacute;</h4><p>R. Cel. Oliveira Lima, 595 &mdash; Santo Andr&eacute;</p><p>CEP: 09020-230 &middot; Tel: (11) 4004-3456</p><span class="unit-badge">Seg&ndash;S&aacute;b: 06h&ndash;21h</span></div></div></div><div id="units-rj" style="display:none;"><div class="units-grid"><div class="unit-card"><h4>Unidade Barra da Tijuca</h4><p>Av. das Am&eacute;ricas, 3434 &mdash; Barra da Tijuca, RJ</p><p>CEP: 22640-102 &middot; Tel: (21) 4004-1234</p><span class="unit-badge">Atendimento 24h</span></div><div class="unit-card"><h4>Unidade Botafogo</h4><p>Rua Volunt&aacute;rios da P&aacute;tria, 190 &mdash; Botafogo, RJ</p><p>CEP: 22270-010 &middot; Tel: (21) 4004-5678</p><span class="unit-badge">Seg&ndash;Sex: 06h&ndash;22h | S&aacute;b: 07h&ndash;16h</span></div><div class="unit-card"><h4>Unidade Tijuca</h4><p>Av. Maracan&atilde;, 987 &mdash; Tijuca, RJ</p><p>CEP: 20511-000 &middot; Tel: (21) 4004-9012</p><span class="unit-badge">Seg&ndash;Sex: 07h&ndash;20h</span></div></div></div><div style="margin-top:2rem;padding:1.2rem;background:var(--primary-light);border-radius:var(--radius);"><strong style="color:var(--primary-dark);">Central de Atendimento:</strong><p style="color:var(--text-muted);margin-top:0.4rem;font-size:0.9rem;">Ligue para <strong style="color:var(--primary);">(11) 4004-1234</strong> &mdash; 24 horas.</p></div></div>'
+    },
+    convenios: {
+        title: "Conv&ecirc;nios Atendidos",
+        html: '<div class="inst-content"><div class="section-tag">Parcerias</div><h3>Principais conv&ecirc;nios aceitos</h3><p style="margin-bottom:2rem;">Trabalhamos com os maiores planos de sa&uacute;de do Brasil.</p><div class="convenios-grid"><div class="convenio-card">Bradesco Sa&uacute;de</div><div class="convenio-card">SulAm&eacute;rica</div><div class="convenio-card">Amil</div><div class="convenio-card">Porto Seguro</div><div class="convenio-card">Unimed</div><div class="convenio-card">Omint</div><div class="convenio-card">Allianz Sa&uacute;de</div><div class="convenio-card">Care Plus</div><div class="convenio-card">Hapvida</div><div class="convenio-card">NotreDame</div><div class="convenio-card">Golden Cross</div><div class="convenio-card">Particular</div></div><p style="margin-top:2rem;padding:1.2rem;background:var(--bg-light);border-radius:var(--radius);color:var(--text-muted);font-size:0.9rem;">N&atilde;o encontrou seu conv&ecirc;nio? Ligue para <strong style="color:var(--primary);">(11) 4004-1234</strong>.</p></div>'
+    }
+};
+
+function openInstitutional(key) {
+    var d = instData[key];
+    if (!d) return;
+    document.getElementById('inst-header-text').innerHTML = '<h2 style="font-size:2.4rem;font-weight:800;color:white;">' + d.title + '</h2>';
+    document.getElementById('inst-main-content').innerHTML = d.html;
+    hideAll();
+    document.getElementById('institutional-page').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+/* =============================================
+   AGENDAMENTO MULTI-STEP
+   ============================================= */
+var currentStep = 1;
+var selectedTime = '';
+
+function openScheduling(preSelectKey) {
+    currentStep = 1;
+    showStep(1);
+    hideAll();
+    document.getElementById('scheduling-page').style.display = 'block';
+    if (preSelectKey) {
+        var sel = document.getElementById('specialty-select');
+        if (sel) sel.value = preSelectKey;
+    }
+    var succ = document.getElementById('step-success');
+    if (succ) succ.classList.remove('active');
+    window.scrollTo(0, 0);
+}
+
+function showStep(n) {
+    document.querySelectorAll('.step-content').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.schedule-step').forEach(function(el, i) {
+        el.classList.remove('active', 'done');
+        if (i + 1 < n) el.classList.add('done');
+        else if (i + 1 === n) el.classList.add('active');
+    });
+    var t = document.getElementById('step-' + n);
+    if (t) t.classList.add('active');
+}
+
+function nextStep(from) {
+    if (from > 0) {
+        if (from === 1) {
+            var spec = document.getElementById('specialty-select');
+            if (!spec || !spec.value) { showToast('Por favor, selecione uma especialidade.'); return; }
+        }
+        if (from === 3) {
+            var nome = document.getElementById('nome-input');
+            var email = document.getElementById('email-input');
+            if (!nome || !nome.value.trim() || !email || !email.value.trim()) { showToast('Preencha nome e e-mail para continuar.'); return; }
+            updateSummaryFull();
+        }
+        currentStep = from + 1;
+    } else {
+        currentStep = Math.max(1, currentStep - 1);
+    }
+    showStep(currentStep);
+}
+
+function goToStep(n) {
+    if (n < currentStep) { currentStep = n; showStep(n); }
+}
+
+function selectTime(el) {
+    document.querySelectorAll('.time-slot').forEach(function(t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedTime = el.textContent;
+    updateSummary();
+}
+
+function updateSummary() {
+    var spec = document.getElementById('specialty-select');
+    var unid = document.getElementById('unidade-select');
+    var data = document.getElementById('data-input');
+    var conv = document.getElementById('convenio-select');
+    var elSpec = document.getElementById('sum-specialty');
+    var elUnid = document.getElementById('sum-unidade');
+    var elData = document.getElementById('sum-data');
+    var elHora = document.getElementById('sum-hora');
+    var elConv = document.getElementById('sum-convenio');
+    if (spec && elSpec) elSpec.textContent = spec.options[spec.selectedIndex] ? spec.options[spec.selectedIndex].text : '-';
+    if (unid && elUnid) elUnid.textContent = unid.options[unid.selectedIndex] ? unid.options[unid.selectedIndex].text : '-';
+    if (data && elData && data.value) {
+        var parts = data.value.split('-');
+        elData.textContent = parts[2] + '/' + parts[1] + '/' + parts[0];
+    }
+    if (elHora) elHora.textContent = selectedTime || '-';
+    if (conv && elConv) elConv.textContent = conv.options[conv.selectedIndex] ? conv.options[conv.selectedIndex].text : '-';
+}
+
+function updateSummaryFull() {
+    updateSummary();
+    var nome = document.getElementById('nome-input');
+    var elNome = document.getElementById('sum-nome');
+    if (nome && elNome) elNome.textContent = nome.value;
+}
+
+function submitScheduling() {
+    document.querySelectorAll('.step-content').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.schedule-step').forEach(function(el) { el.classList.add('done'); });
+    var succ = document.getElementById('step-success');
+    if (succ) succ.classList.add('active');
+}
+
+/* =============================================
+   LOGIN / CADASTRO (memória da sessão)
+   ============================================= */
+function openLogin(key) {
+    if (key === 'paciente' && vitalisSession) {
+        openPortal(vitalisSession.nome, vitalisSession.cpf);
+        return;
+    }
+    hideAll();
+    document.getElementById('login-page').style.display = 'block';
+    switchLogin(key || 'paciente');
+    window.scrollTo(0, 0);
+}
+
+function switchLogin(key) {
+    document.querySelectorAll('.login-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.login-panel').forEach(function(p) { p.classList.remove('active'); });
+    var tab = document.getElementById('tab-' + key);
+    var panel = document.getElementById('panel-' + key);
+    if (tab) tab.classList.add('active');
+    if (panel) panel.classList.add('active');
+}
+
+function handleLogin(type) {
+    if (type === 'medico') { showToast('Acesso restrito a dispositivos autorizados. Contate: ti@saomateus.com.br'); return; }
+    if (type === 'tiss') { showToast('Autenticacao da operadora necessaria. Suporte: tiss@saomateus.com.br'); return; }
+    var cpf = document.getElementById('login-cpf').value.trim();
+    var senha = document.getElementById('login-senha').value.trim();
+    if (!cpf || !senha) { showToast('Preencha CPF e senha.'); return; }
+    if (vitalisUsers[cpf] && vitalisUsers[cpf].senha === senha) {
+        vitalisSession = { cpf: cpf, nome: vitalisUsers[cpf].nome };
+        openPortal(vitalisSession.nome, vitalisSession.cpf);
+    } else {
+        showToast('CPF ou senha incorretos.');
+    }
+}
+
+function handleRegister() {
+    var nome  = document.getElementById('reg-nome').value.trim();
+    var cpf   = document.getElementById('reg-cpf').value.trim();
+    var email = document.getElementById('reg-email').value.trim();
+    var senha = document.getElementById('reg-senha').value.trim();
+    var conf  = document.getElementById('reg-conf').value.trim();
+    if (!nome || !cpf || !email || !senha) { showToast('Preencha todos os campos obrigatorios.'); return; }
+    if (senha !== conf) { showToast('As senhas nao coincidem.'); return; }
+    if (vitalisUsers[cpf]) { showToast('Este CPF ja possui cadastro. Faca login.'); return; }
+    vitalisUsers[cpf] = { nome: nome, email: email, senha: senha };
+    vitalisSession = { cpf: cpf, nome: nome };
+    openPortal(nome, cpf);
+}
+
+function showRegisterForm() {
+    var f = document.getElementById('register-form');
+    if (f) { f.style.display = 'block'; f.scrollIntoView({ behavior: 'smooth' }); }
+}
+function hideRegisterForm() {
+    var f = document.getElementById('register-form');
+    if (f) f.style.display = 'none';
+}
+
+function openPortal(nome, cpf) {
+    var words = nome.split(' ');
+    var initials = (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
+    var el = document.getElementById('portal-avatar-initials');
+    var elName = document.getElementById('portal-user-name');
+    var elSub = document.getElementById('portal-user-sub');
+    var elPNome = document.getElementById('perfil-nome');
+    if (el) el.textContent = initials;
+    if (elName) elName.textContent = nome;
+    if (elSub) elSub.textContent = 'CPF: ' + cpf + '  Paciente São Mateus';
+    if (elPNome) elPNome.value = nome;
+    hideAll();
+    document.getElementById('portal-page').style.display = 'block';
+    switchPortal('dashboard');
+    window.scrollTo(0, 0);
+}
+
+function logoutPortal() {
+    vitalisSession = null;
+    goHome();
+    showToast('Voce saiu do portal com seguranca.');
+}
+
+function switchPortal(tab) {
+    var tabs = ['dashboard','agendamentos','exames','perfil'];
+    document.querySelectorAll('.portal-tab').forEach(function(t, i) {
+        t.classList.toggle('active', tabs[i] === tab);
+    });
+    document.querySelectorAll('.portal-panel').forEach(function(p) { p.classList.remove('active'); });
+    var panel = document.getElementById('portal-' + tab);
+    if (panel) panel.classList.add('active');
+}
+
+/* =============================================
+   ACESSIBILIDADE
+   ============================================= */
+function toggleA11y() {
+    var panel = document.getElementById('a11y-panel');
+    if (panel) panel.classList.toggle('open');
+}
+function setFontSize(size) {
+    document.documentElement.dataset.fontsize = (size === 'default') ? '' : size;
+    document.querySelectorAll('.a11y-btn-opt').forEach(function(b) { b.classList.remove('active'); });
+    var map = { 'default': 'A', 'lg': 'A+', 'xl': 'A++' };
+    document.querySelectorAll('.a11y-btn-opt').forEach(function(b) {
+        if (b.textContent === map[size]) b.classList.add('active');
+    });
+}
+function setContrast(mode) {
+    document.documentElement.dataset.contrast = (mode === 'default') ? '' : mode;
+}
+
+/* =============================================
+   IDIOMAS
+   ============================================= */
+function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(function(b) { b.classList.remove('active'); });
+    var btn = document.getElementById('lang-' + lang);
+    if (btn) btn.classList.add('active');
+    var msg = lang === 'pt' ? 'Idioma: Portugues' : lang === 'en' ? 'Language: English' : 'Idioma: Espanol';
+    showToast(msg);
+}
+
+/* =============================================
+   COOKIES — apenas visual
+   ============================================= */
+function acceptCookies() {
+    var b = document.getElementById('cookie-banner');
+    if (b) b.style.display = 'none';
+}
+function declineCookies() {
+    var b = document.getElementById('cookie-banner');
+    if (b) b.style.display = 'none';
+}
+setTimeout(function() {
+    var b = document.getElementById('cookie-banner');
+    if (b) b.style.display = 'flex';
+}, 800);
+
+/* =============================================
+   SELEÇÃO DE CIDADE
+   ============================================= */
+function showCity(city) {
+    var sp = document.getElementById('units-sp');
+    var rj = document.getElementById('units-rj');
+    var btnSP = document.getElementById('city-sp');
+    var btnRJ = document.getElementById('city-rj');
+    if (sp) sp.style.display = city === 'sp' ? 'block' : 'none';
+    if (rj) rj.style.display = city === 'rj' ? 'block' : 'none';
+    if (btnSP && btnRJ) {
+        if (city === 'sp') {
+            btnSP.style.background = 'var(--primary)'; btnSP.style.color = 'white'; btnSP.style.borderColor = 'var(--primary)';
+            btnRJ.style.background = 'white'; btnRJ.style.color = 'var(--text-main)'; btnRJ.style.borderColor = 'var(--border-color)';
+        } else {
+            btnRJ.style.background = 'var(--primary)'; btnRJ.style.color = 'white'; btnRJ.style.borderColor = 'var(--primary)';
+            btnSP.style.background = 'white'; btnSP.style.color = 'var(--text-main)'; btnSP.style.borderColor = 'var(--border-color)';
+        }
+    }
+}
+
+/* =============================================
+   BUSCA
+   ============================================= */
+var searchMap = {
+    'lab': ['laboratorio','laborat','exame','sangue','analise'],
+    'cardio': ['cardio','coracao','eletro','ecg','coração'],
+    'radio': ['radio','imagem','raio','tomografia','ressonancia'],
+    'vacin': ['vacin','imuniz'],
+    'tele': ['tele','online'],
+    'sobre': ['sobre','historia','hospital'],
+    'corpo': ['medico','doutor','corpo','clinico'],
+    'unidades': ['unidade','endereco','localizacao'],
+    'convenios': ['convenio','plano','saude','seguro']
+};
+function handleSearch(val) {
+    if (val.length < 3) return;
+    var v = val.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var keys = Object.keys(searchMap);
+    for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        var terms = searchMap[key];
+        for (var t = 0; t < terms.length; t++) {
+            if (v.indexOf(terms[t]) !== -1) {
+                if (['lab','cardio','radio','vacin','tele'].indexOf(key) !== -1) openDetail(key);
+                else openInstitutional(key);
+                var si = document.getElementById('search-input');
+                if (si) si.value = '';
+                return;
+            }
+        }
+    }
+}
+
+/* =============================================
+   TOAST
+   ============================================= */
+function showToast(msg) {
+    var toast = document.createElement('div');
+    toast.style.position = 'fixed';
+    toast.style.bottom = '7rem';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.background = '#062a50';
+    toast.style.color = 'white';
+    toast.style.padding = '1rem 2rem';
+    toast.style.borderRadius = '12px';
+    toast.style.fontSize = '0.9rem';
+    toast.style.zIndex = '99999';
+    toast.style.boxShadow = '0 8px 30px rgba(0,0,0,0.3)';
+    toast.style.maxWidth = '90vw';
+    toast.style.textAlign = 'center';
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 3500);
+}
+function showAlert(msg) { showToast(msg); }
+
+/* =============================================
+   CONVÊNIOS AUTO-SCROLL
+   ============================================= */
+(function() {
+    var track = document.getElementById('conveniosTrack');
+    if (!track) return;
+    var pos = 0;
+    setInterval(function() {
+        pos += 1;
+        if (pos > track.scrollWidth / 2) pos = 0;
+        track.scrollLeft = pos;
+    }, 30);
+})();
+
+/* =============================================
+   DROPDOWNS — click + hover com delay
+   ============================================= */
+(function() {
+    document.querySelectorAll('.dropdown').forEach(function(dropdown) {
+        var btn = dropdown.querySelector('.nav-item');
+        var content = dropdown.querySelector('.dropdown-content');
+        if (!btn || !content) return;
+        var closeTimer;
+        function openDD() {
+            document.querySelectorAll('.dropdown-content.open').forEach(function(c) {
+                if (c !== content) c.classList.remove('open');
+            });
+            content.classList.add('open');
+        }
+        function scheduleClose() { closeTimer = setTimeout(function() { content.classList.remove('open'); }, 300); }
+        function cancelClose() { clearTimeout(closeTimer); }
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (content.classList.contains('open')) content.classList.remove('open');
+            else openDD();
+        });
+        dropdown.addEventListener('mouseenter', function() { cancelClose(); openDD(); });
+        dropdown.addEventListener('mouseleave', scheduleClose);
+        content.addEventListener('mouseenter', cancelClose);
+        content.addEventListener('mouseleave', scheduleClose);
+    });
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.dropdown-content.open').forEach(function(c) { c.classList.remove('open'); });
+    });
+})();
+
+/* =============================================
+   MENU MOBILE
+   ============================================= */
+function openMobileMenu() {
+    var drawer = document.getElementById('mobile-drawer');
+    var overlay = document.getElementById('nav-overlay');
+    var btn = document.getElementById('mobile-menu-btn');
+    if (drawer) drawer.classList.add('open');
+    if (overlay) overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+}
+function closeMobileMenu() {
+    var drawer = document.getElementById('mobile-drawer');
+    var overlay = document.getElementById('nav-overlay');
+    var btn = document.getElementById('mobile-menu-btn');
+    if (drawer) drawer.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function toggleDrawerGroup(btn) {
+    var sub = btn.nextElementSibling;
+    if (sub) sub.classList.toggle('open');
+    var svg = btn.querySelector('svg');
+    if (svg) svg.style.transform = sub && sub.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+// Fecha ao clicar no overlay
+document.addEventListener('click', function(e) {
+    var drawer = document.getElementById('mobile-drawer');
+    var btn = document.getElementById('mobile-menu-btn');
+    var overlay = document.getElementById('nav-overlay');
+    if (overlay && e.target === overlay) closeMobileMenu();
+});
+
+/* =============================================
+   PAINEL ACESSIBILIDADE — fechar fora
+   ============================================= */
+document.addEventListener('click', function(e) {
+    var panel = document.getElementById('a11y-panel');
+    var btn = document.getElementById('a11y-btn');
+    if (panel && btn && !panel.contains(e.target) && !btn.contains(e.target)) {
+        panel.classList.remove('open');
+    }
+});
+
+/* =============================================
+   INIT — injeta form de cadastro no painel
+   ============================================= */
+(function() {
+    var panel = document.getElementById('panel-paciente');
+    if (!panel) return;
+    var footer = panel.querySelector('.login-footer');
+    if (footer) {
+        footer.innerHTML =
+            '<a href="#" onclick="showRegisterForm(); return false;">Primeiro acesso? Cadastre-se</a>' +
+            ' &nbsp;&middot;&nbsp; ' +
+            '<a href="#" onclick="showToast(\'Enviaremos instrucoes ao seu e-mail.\'); return false;">Esqueci minha senha</a>';
+    }
+    var regForm = document.createElement('div');
+    regForm.id = 'register-form';
+    regForm.style.display = 'none';
+    regForm.innerHTML =
+        '<hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0;">' +
+        '<p style="font-weight:700;color:var(--primary-dark);margin-bottom:1.2rem;font-size:1rem;">Criar conta no Portal</p>' +
+        '<div class="login-input-group"><label>Nome Completo *</label>' +
+        '<svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>' +
+        '<input type="text" id="reg-nome" placeholder="Seu nome completo"></div>' +
+        '<div class="login-input-group"><label>CPF *</label>' +
+        '<svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="10" y2="10"/><line x1="8" x2="16" y1="14" y2="14"/></svg>' +
+        '<input type="text" id="reg-cpf" placeholder="000.000.000-00"></div>' +
+        '<div class="login-input-group"><label>E-mail *</label>' +
+        '<svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' +
+        '<input type="email" id="reg-email" placeholder="seu@email.com"></div>' +
+        '<div class="login-input-group"><label>Senha *</label>' +
+        '<svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+        '<input type="password" id="reg-senha" placeholder="Minimo 6 caracteres"></div>' +
+        '<div class="login-input-group"><label>Confirmar Senha *</label>' +
+        '<svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+        '<input type="password" id="reg-conf" placeholder="Repita a senha"></div>' +
+        '<button class="btn-schedule" style="width:100%;padding:1rem;font-size:1rem;display:flex;justify-content:center;align-items:center;gap:0.5rem;" onclick="handleRegister()">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>' +
+        'Criar Minha Conta</button>' +
+        '<p style="text-align:center;margin-top:1rem;font-size:0.82rem;">' +
+        '<a href="#" onclick="hideRegisterForm(); return false;" style="color:var(--primary);font-weight:700;">&#8592; Voltar ao Login</a></p>';
+    panel.appendChild(regForm);
+})();
+</script>
+</body>
+</html>
